@@ -6,15 +6,18 @@
     "prettier": "3.8.3"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "^6.0.3"
   },
   "private": true,
   "type": "module",
   "dependencies": {
     "@commitlint/cli": "^21.0.2",
     "@commitlint/config-conventional": "^21.0.2",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.4.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.0.7"
+    "lint-staged": "^17.0.7",
+    "typescript-eslint": "^8.60.1"
   },
   "scripts": {
     "prepare": "husky"
