@@ -34,7 +34,8 @@
     "zod": "^4.4.3"
   },
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "dev": "bun --watch src/server.ts"
   },
   "lint-staged": {
     "src/**/*.{ts,js}": [

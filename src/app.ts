@@ -16,8 +16,7 @@ app.get('/', (req: Request, res: Response) => {
   res.json({
     message: 'Server is running',
     ...(envConfig.NODE_ENV === 'development' && {
-      NODE_ENV: envConfig.NODE_ENV,
-      PORT: envConfig.PORT,
+      environment: envConfig.NODE_ENV,
     }),
   });
 });
