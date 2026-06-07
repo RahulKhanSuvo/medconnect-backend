@@ -1,34 +1,24 @@
 {
   "compilerOptions": {
-    // Target modern Node.js environments (Node 20/22+)
+    "target": "ES2023",
     "lib": [
       "ESNext"
     ],
-    "target": "ESNext",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "outDir": "./dist",
-    "rootDir": "./src",
-    "sourceMap": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "strict": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true, // Useful for reading package.json or config files
-    // Strict safety layers
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true, // Catches undefined in req.params/req.query
-    "noImplicitOverride": true,
-    // Quality of life settings (Adjust to your taste)
-    "noUnusedLocals": false,
-    "noUnusedParameters": false
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "rootDir": "./src"
   },
   "include": [
     "src/**/*"
   ],
   "exclude": [
     "node_modules",
-    "dist",
-    "prisma.config.ts"
+    "dist"
   ]
 }
