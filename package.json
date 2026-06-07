@@ -21,6 +21,7 @@
     "@eslint/js": "^10.0.1",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "better-auth": "^1.6.14",
     "cookie-parser": "^1.4.7",
     "dotenv": "^17.4.2",
     "eslint": "^10.4.1",
