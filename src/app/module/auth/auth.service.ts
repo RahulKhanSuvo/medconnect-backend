@@ -2,14 +2,10 @@ import status from 'http-status';
 import AppError from '../../errors/appError';
 import { auth } from '../../lib/auth';
 // import { prisma } from '../../lib/prisma';
-import { Role } from '../../../generated/prisma/enums';
+import { IRegisterType } from './auth.validation';
+import { prisma } from '../../lib/prisma';
 
-const registerUser = async (payload: {
-  name: string;
-  email: string;
-  password: string;
-  role: Role;
-}) => {
+const registerUser = async (payload: IRegisterType) => {
   const { name, email, password, role } = payload;
   const data = await auth.api.signUpEmail({
     body: {
@@ -19,15 +15,26 @@ const registerUser = async (payload: {
       role,
     },
   });
-  if (!data.user)
-    throw new AppError(status.INTERNAL_SERVER_ERROR, 'Fail to create user');
-  //   try {
-  //     const user = await prisma.$transaction(async (tx) => {
-  //   const createUser=await tx.p
-  // })
-  //   } catch (error) {
-
-  //   }
+  try {
+    const user = await prisma.$transaction(async (tx) => {
+      const createUser = await tx.patient.create({
+        data: {
+          userId: data.user.id,
+          name,
+          email,
+        },
+      });
+      return createUser;
+    });
+    return user;
+  } catch (error) {
+    await prisma.user.delete({
+      where: {
+        id: data.user.id,
+      },
+    });
+    throw new AppError(status.NOT_FOUND, 'register failed', { cause: error });
+  }
   return data;
 };
 const loginUser = async (payload: { email: string; password: string }) => {

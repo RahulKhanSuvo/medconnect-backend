@@ -217,50 +217,39 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>;
 };
 
-export type EnumgenderFilter<$PrismaModel = never> = {
-  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel>;
-  in?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
-  notIn?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
-  not?: Prisma.NestedEnumgenderFilter<$PrismaModel> | $Enums.gender;
-};
-
-export type FloatFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  not?: Prisma.NestedFloatFilter<$PrismaModel> | number;
-};
-
-export type EnumgenderWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel>;
-  in?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
-  notIn?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
+export type EnumgenderNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel> | null;
+  in?:
+    | $Enums.gender[]
+    | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.gender[]
+    | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+    | null;
   not?:
-    | Prisma.NestedEnumgenderWithAggregatesFilter<$PrismaModel>
-    | $Enums.gender;
-  _count?: Prisma.NestedIntFilter<$PrismaModel>;
-  _min?: Prisma.NestedEnumgenderFilter<$PrismaModel>;
-  _max?: Prisma.NestedEnumgenderFilter<$PrismaModel>;
+    | Prisma.NestedEnumgenderNullableFilter<$PrismaModel>
+    | $Enums.gender
+    | null;
 };
 
-export type FloatWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number;
-  _count?: Prisma.NestedIntFilter<$PrismaModel>;
-  _avg?: Prisma.NestedFloatFilter<$PrismaModel>;
-  _sum?: Prisma.NestedFloatFilter<$PrismaModel>;
-  _min?: Prisma.NestedFloatFilter<$PrismaModel>;
-  _max?: Prisma.NestedFloatFilter<$PrismaModel>;
+export type EnumgenderNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel> | null;
+  in?:
+    | $Enums.gender[]
+    | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.gender[]
+    | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+    | null;
+  not?:
+    | Prisma.NestedEnumgenderNullableWithAggregatesFilter<$PrismaModel>
+    | $Enums.gender
+    | null;
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+  _min?: Prisma.NestedEnumgenderNullableFilter<$PrismaModel>;
+  _max?: Prisma.NestedEnumgenderNullableFilter<$PrismaModel>;
 };
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -481,48 +470,41 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>;
 };
 
-export type NestedEnumgenderFilter<$PrismaModel = never> = {
-  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel>;
-  in?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
-  notIn?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
-  not?: Prisma.NestedEnumgenderFilter<$PrismaModel> | $Enums.gender;
-};
-
-export type NestedFloatFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  not?: Prisma.NestedFloatFilter<$PrismaModel> | number;
-};
-
-export type NestedEnumgenderWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel>;
-  in?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
-  notIn?: $Enums.gender[] | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>;
+export type NestedEnumgenderNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.gender | Prisma.EnumgenderFieldRefInput<$PrismaModel> | null;
+  in?:
+    | $Enums.gender[]
+    | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+    | null;
+  notIn?:
+    | $Enums.gender[]
+    | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+    | null;
   not?:
-    | Prisma.NestedEnumgenderWithAggregatesFilter<$PrismaModel>
-    | $Enums.gender;
-  _count?: Prisma.NestedIntFilter<$PrismaModel>;
-  _min?: Prisma.NestedEnumgenderFilter<$PrismaModel>;
-  _max?: Prisma.NestedEnumgenderFilter<$PrismaModel>;
+    | Prisma.NestedEnumgenderNullableFilter<$PrismaModel>
+    | $Enums.gender
+    | null;
 };
 
-export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  notIn?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel>;
-  lt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  lte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>;
-  not?: Prisma.NestedFloatWithAggregatesFilter<$PrismaModel> | number;
-  _count?: Prisma.NestedIntFilter<$PrismaModel>;
-  _avg?: Prisma.NestedFloatFilter<$PrismaModel>;
-  _sum?: Prisma.NestedFloatFilter<$PrismaModel>;
-  _min?: Prisma.NestedFloatFilter<$PrismaModel>;
-  _max?: Prisma.NestedFloatFilter<$PrismaModel>;
-};
+export type NestedEnumgenderNullableWithAggregatesFilter<$PrismaModel = never> =
+  {
+    equals?:
+      | $Enums.gender
+      | Prisma.EnumgenderFieldRefInput<$PrismaModel>
+      | null;
+    in?:
+      | $Enums.gender[]
+      | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+      | null;
+    notIn?:
+      | $Enums.gender[]
+      | Prisma.ListEnumgenderFieldRefInput<$PrismaModel>
+      | null;
+    not?:
+      | Prisma.NestedEnumgenderNullableWithAggregatesFilter<$PrismaModel>
+      | $Enums.gender
+      | null;
+    _count?: Prisma.NestedIntNullableFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumgenderNullableFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumgenderNullableFilter<$PrismaModel>;
+  };

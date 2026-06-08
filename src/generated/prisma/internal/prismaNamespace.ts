@@ -1034,6 +1034,7 @@ export const PatientScalarFieldEnum = {
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  userId: 'userId',
 } as const;
 
 export type PatientScalarFieldEnum =
@@ -1150,22 +1151,6 @@ export type EnumgenderFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListEnumgenderFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
   'gender[]'
->;
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'Float'
->;
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'Float[]'
 >;
 
 /**

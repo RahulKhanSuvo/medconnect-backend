@@ -168,6 +168,7 @@ export const PatientScalarFieldEnum = {
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
+  userId: 'userId',
 } as const;
 
 export type PatientScalarFieldEnum =

@@ -1,12 +1,12 @@
 import { Router } from 'express';
 import { authController } from './auth.controller';
 import { validateRequest } from '../../middleware/validateRequest';
-import { authValidation } from './login.validation';
+import { authValidation } from './auth.validation';
 
 const router = Router();
 router.post(
   '/register',
-  validateRequest(authValidation.loginSchema),
+  validateRequest(authValidation.registerSchema),
   authController.registerUser,
 );
 router.post('/login', authController.loginUser);
