@@ -4,6 +4,8 @@ import morgan from 'morgan';
 import { envConfig } from './config/env.js';
 import { auth } from './app/lib/auth.js';
 import { toNodeHandler } from 'better-auth/node';
+import { appRouter } from './app/routes/index.js';
+import { notFoundHandler } from './app/middleware/notFoundHandler.js';
 const app: Application = express();
 app.all('/api/auth', toNodeHandler(auth));
 app.use(express.json());
@@ -21,5 +23,6 @@ app.get('/', (req: Request, res: Response) => {
     }),
   });
 });
-
+app.use('/api/v1', appRouter);
+app.use(notFoundHandler);
 export default app;
