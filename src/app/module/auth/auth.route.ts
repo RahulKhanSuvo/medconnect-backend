@@ -9,5 +9,9 @@ router.post(
   validateRequest(authValidation.registerSchema),
   authController.registerUser,
 );
-router.post('/login', authController.loginUser);
+router.post(
+  '/login',
+  validateRequest(authValidation.loginSchema),
+  authController.loginUser,
+);
 export const authRoutes = router;

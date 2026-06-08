@@ -1,8 +1,7 @@
 import status from 'http-status';
 import AppError from '../../errors/appError';
 import { auth } from '../../lib/auth';
-// import { prisma } from '../../lib/prisma';
-import { IRegisterType } from './auth.validation';
+import { ILoginType, IRegisterType } from './auth.validation';
 import { prisma } from '../../lib/prisma';
 
 const registerUser = async (payload: IRegisterType) => {
@@ -35,9 +34,8 @@ const registerUser = async (payload: IRegisterType) => {
     });
     throw new AppError(status.NOT_FOUND, 'register failed', { cause: error });
   }
-  return data;
 };
-const loginUser = async (payload: { email: string; password: string }) => {
+const loginUser = async (payload: ILoginType) => {
   const { email, password } = payload;
   const data = await auth.api.signInEmail({
     body: {
@@ -45,6 +43,9 @@ const loginUser = async (payload: { email: string; password: string }) => {
       password,
     },
   });
+  if (data.user.status === 'BLOCKED')
+    throw new AppError(status.INTERNAL_SERVER_ERROR, 'User is Blocked');
+
   return data;
 };
 export const authServices = {

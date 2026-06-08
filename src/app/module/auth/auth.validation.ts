@@ -14,6 +14,13 @@ const registerSchema = z.object({
   ]),
 });
 export type IRegisterType = z.infer<typeof registerSchema>;
+// login
+const loginSchema = z.object({
+  email: z.email('invalid email address'),
+  password: z.string().min(6, 'password must be 6 character'),
+});
+export type ILoginType = z.infer<typeof loginSchema>;
 export const authValidation = {
   registerSchema,
+  loginSchema,
 };
