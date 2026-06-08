@@ -54,6 +54,7 @@ export const JsonNull = runtime.JsonNull;
 export const AnyNull = runtime.AnyNull;
 
 export const ModelName = {
+  Address: 'Address',
   User: 'User',
   Session: 'Session',
   Account: 'Account',
@@ -77,10 +78,28 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel =
   (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel];
 
+export const AddressScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  streetAddress: 'streetAddress',
+  apartmentNo: 'apartmentNo',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  patientId: 'patientId',
+} as const;
+
+export type AddressScalarFieldEnum =
+  (typeof AddressScalarFieldEnum)[keyof typeof AddressScalarFieldEnum];
+
 export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
+  role: 'role',
+  status: 'status',
   emailVerified: 'emailVerified',
   image: 'image',
   createdAt: 'createdAt',
@@ -137,7 +156,7 @@ export type VerificationScalarFieldEnum =
 
 export const PatientScalarFieldEnum = {
   id: 'id',
-  fullName: 'fullName',
+  name: 'name',
   phoneNumber: 'phoneNumber',
   address: 'address',
   email: 'email',

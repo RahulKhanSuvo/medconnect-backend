@@ -28,6 +28,8 @@ export type UserMinAggregateOutputType = {
   id: string | null;
   name: string | null;
   email: string | null;
+  role: $Enums.Role | null;
+  status: $Enums.userStatus | null;
   emailVerified: boolean | null;
   image: string | null;
   createdAt: Date | null;
@@ -38,6 +40,8 @@ export type UserMaxAggregateOutputType = {
   id: string | null;
   name: string | null;
   email: string | null;
+  role: $Enums.Role | null;
+  status: $Enums.userStatus | null;
   emailVerified: boolean | null;
   image: string | null;
   createdAt: Date | null;
@@ -48,6 +52,8 @@ export type UserCountAggregateOutputType = {
   id: number;
   name: number;
   email: number;
+  role: number;
+  status: number;
   emailVerified: number;
   image: number;
   createdAt: number;
@@ -59,6 +65,8 @@ export type UserMinAggregateInputType = {
   id?: true;
   name?: true;
   email?: true;
+  role?: true;
+  status?: true;
   emailVerified?: true;
   image?: true;
   createdAt?: true;
@@ -69,6 +77,8 @@ export type UserMaxAggregateInputType = {
   id?: true;
   name?: true;
   email?: true;
+  role?: true;
+  status?: true;
   emailVerified?: true;
   image?: true;
   createdAt?: true;
@@ -79,6 +89,8 @@ export type UserCountAggregateInputType = {
   id?: true;
   name?: true;
   email?: true;
+  role?: true;
+  status?: true;
   emailVerified?: true;
   image?: true;
   createdAt?: true;
@@ -169,6 +181,8 @@ export type UserGroupByOutputType = {
   id: string;
   name: string;
   email: string;
+  role: $Enums.Role;
+  status: $Enums.userStatus;
   emailVerified: boolean;
   image: string | null;
   createdAt: Date;
@@ -198,6 +212,8 @@ export type UserWhereInput = {
   id?: Prisma.StringFilter<'User'> | string;
   name?: Prisma.StringFilter<'User'> | string;
   email?: Prisma.StringFilter<'User'> | string;
+  role?: Prisma.EnumRoleFilter<'User'> | $Enums.Role;
+  status?: Prisma.EnumuserStatusFilter<'User'> | $Enums.userStatus;
   emailVerified?: Prisma.BoolFilter<'User'> | boolean;
   image?: Prisma.StringNullableFilter<'User'> | string | null;
   createdAt?: Prisma.DateTimeFilter<'User'> | Date | string;
@@ -210,6 +226,8 @@ export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
+  role?: Prisma.SortOrder;
+  status?: Prisma.SortOrder;
   emailVerified?: Prisma.SortOrder;
   image?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -226,6 +244,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     OR?: Prisma.UserWhereInput[];
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     name?: Prisma.StringFilter<'User'> | string;
+    role?: Prisma.EnumRoleFilter<'User'> | $Enums.Role;
+    status?: Prisma.EnumuserStatusFilter<'User'> | $Enums.userStatus;
     emailVerified?: Prisma.BoolFilter<'User'> | boolean;
     image?: Prisma.StringNullableFilter<'User'> | string | null;
     createdAt?: Prisma.DateTimeFilter<'User'> | Date | string;
@@ -240,6 +260,8 @@ export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
+  role?: Prisma.SortOrder;
+  status?: Prisma.SortOrder;
   emailVerified?: Prisma.SortOrder;
   image?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -260,6 +282,10 @@ export type UserScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<'User'> | string;
   name?: Prisma.StringWithAggregatesFilter<'User'> | string;
   email?: Prisma.StringWithAggregatesFilter<'User'> | string;
+  role?: Prisma.EnumRoleWithAggregatesFilter<'User'> | $Enums.Role;
+  status?:
+    | Prisma.EnumuserStatusWithAggregatesFilter<'User'>
+    | $Enums.userStatus;
   emailVerified?: Prisma.BoolWithAggregatesFilter<'User'> | boolean;
   image?: Prisma.StringNullableWithAggregatesFilter<'User'> | string | null;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<'User'> | Date | string;
@@ -270,6 +296,8 @@ export type UserCreateInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -282,6 +310,8 @@ export type UserUncheckedCreateInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -294,6 +324,8 @@ export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -306,6 +338,8 @@ export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -318,6 +352,8 @@ export type UserCreateManyInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -328,6 +364,8 @@ export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -338,6 +376,8 @@ export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -348,6 +388,8 @@ export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
+  role?: Prisma.SortOrder;
+  status?: Prisma.SortOrder;
   emailVerified?: Prisma.SortOrder;
   image?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -358,6 +400,8 @@ export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
+  role?: Prisma.SortOrder;
+  status?: Prisma.SortOrder;
   emailVerified?: Prisma.SortOrder;
   image?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -368,6 +412,8 @@ export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
+  role?: Prisma.SortOrder;
+  status?: Prisma.SortOrder;
   emailVerified?: Prisma.SortOrder;
   image?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
@@ -379,8 +425,12 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput;
 };
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string;
+export type EnumRoleFieldUpdateOperationsInput = {
+  set?: $Enums.Role;
+};
+
+export type EnumuserStatusFieldUpdateOperationsInput = {
+  set?: $Enums.userStatus;
 };
 
 export type BoolFieldUpdateOperationsInput = {
@@ -389,10 +439,6 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null;
-};
-
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string;
 };
 
 export type UserCreateNestedOneWithoutSessionsInput = {
@@ -451,6 +497,8 @@ export type UserCreateWithoutSessionsInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -462,6 +510,8 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -501,6 +551,8 @@ export type UserUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -512,6 +564,8 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -523,6 +577,8 @@ export type UserCreateWithoutAccountsInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -534,6 +590,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   id: string;
   name: string;
   email: string;
+  role?: $Enums.Role;
+  status?: $Enums.userStatus;
   emailVerified?: boolean;
   image?: string | null;
   createdAt?: Date | string;
@@ -573,6 +631,8 @@ export type UserUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -584,6 +644,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role;
+  status?: Prisma.EnumuserStatusFieldUpdateOperationsInput | $Enums.userStatus;
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -649,6 +711,8 @@ export type UserSelect<
     id?: boolean;
     name?: boolean;
     email?: boolean;
+    role?: boolean;
+    status?: boolean;
     emailVerified?: boolean;
     image?: boolean;
     createdAt?: boolean;
@@ -668,6 +732,8 @@ export type UserSelectCreateManyAndReturn<
     id?: boolean;
     name?: boolean;
     email?: boolean;
+    role?: boolean;
+    status?: boolean;
     emailVerified?: boolean;
     image?: boolean;
     createdAt?: boolean;
@@ -684,6 +750,8 @@ export type UserSelectUpdateManyAndReturn<
     id?: boolean;
     name?: boolean;
     email?: boolean;
+    role?: boolean;
+    status?: boolean;
     emailVerified?: boolean;
     image?: boolean;
     createdAt?: boolean;
@@ -696,6 +764,8 @@ export type UserSelectScalar = {
   id?: boolean;
   name?: boolean;
   email?: boolean;
+  role?: boolean;
+  status?: boolean;
   emailVerified?: boolean;
   image?: boolean;
   createdAt?: boolean;
@@ -709,6 +779,8 @@ export type UserOmit<
   | 'id'
   | 'name'
   | 'email'
+  | 'role'
+  | 'status'
   | 'emailVerified'
   | 'image'
   | 'createdAt'
@@ -746,6 +818,8 @@ export type $UserPayload<
       id: string;
       name: string;
       email: string;
+      role: $Enums.Role;
+      status: $Enums.userStatus;
       emailVerified: boolean;
       image: string | null;
       createdAt: Date;
@@ -1367,6 +1441,8 @@ export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<'User', 'String'>;
   readonly name: Prisma.FieldRef<'User', 'String'>;
   readonly email: Prisma.FieldRef<'User', 'String'>;
+  readonly role: Prisma.FieldRef<'User', 'Role'>;
+  readonly status: Prisma.FieldRef<'User', 'userStatus'>;
   readonly emailVerified: Prisma.FieldRef<'User', 'Boolean'>;
   readonly image: Prisma.FieldRef<'User', 'String'>;
   readonly createdAt: Prisma.FieldRef<'User', 'DateTime'>;

@@ -1,12 +1,27 @@
+enum Role {
+  PATIENT
+  DOCTOR
+  NURSE
+  CLINIC
+  SUPER_ADMIN
+}
+
+enum userStatus {
+  ACTIVE
+  BLOCKED
+  DELETED
+}
 
 model User {
-  id            String    @id
+  id            String     @id
   name          String
   email         String
-  emailVerified Boolean   @default(false)
+  role          Role       @default(PATIENT)
+  status        userStatus @default(ACTIVE)
+  emailVerified Boolean    @default(false)
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
   sessions      Session[]
   accounts      Account[]
 

@@ -1,6 +1,6 @@
 model Patient {
     id          String    @id @default(cuid())
-    fullName    String
+    name        String
     phoneNumber String
     address     String
     email       String    @unique

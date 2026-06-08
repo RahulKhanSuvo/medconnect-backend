@@ -8,6 +8,24 @@
  * 🟢 You can import this file directly.
  */
 
+export const Role = {
+  PATIENT: 'PATIENT',
+  DOCTOR: 'DOCTOR',
+  NURSE: 'NURSE',
+  CLINIC: 'CLINIC',
+  SUPER_ADMIN: 'SUPER_ADMIN',
+} as const;
+
+export type Role = (typeof Role)[keyof typeof Role];
+
+export const userStatus = {
+  ACTIVE: 'ACTIVE',
+  BLOCKED: 'BLOCKED',
+  DELETED: 'DELETED',
+} as const;
+
+export type userStatus = (typeof userStatus)[keyof typeof userStatus];
+
 export const gender = {
   MALE: 'MALE',
   FEMALE: 'FEMALE',

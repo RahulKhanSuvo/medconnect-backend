@@ -36,7 +36,7 @@ export type PatientSumAggregateOutputType = {
 
 export type PatientMinAggregateOutputType = {
   id: string | null;
-  fullName: string | null;
+  name: string | null;
   phoneNumber: string | null;
   address: string | null;
   email: string | null;
@@ -52,7 +52,7 @@ export type PatientMinAggregateOutputType = {
 
 export type PatientMaxAggregateOutputType = {
   id: string | null;
-  fullName: string | null;
+  name: string | null;
   phoneNumber: string | null;
   address: string | null;
   email: string | null;
@@ -68,7 +68,7 @@ export type PatientMaxAggregateOutputType = {
 
 export type PatientCountAggregateOutputType = {
   id: number;
-  fullName: number;
+  name: number;
   phoneNumber: number;
   address: number;
   email: number;
@@ -93,7 +93,7 @@ export type PatientSumAggregateInputType = {
 
 export type PatientMinAggregateInputType = {
   id?: true;
-  fullName?: true;
+  name?: true;
   phoneNumber?: true;
   address?: true;
   email?: true;
@@ -109,7 +109,7 @@ export type PatientMinAggregateInputType = {
 
 export type PatientMaxAggregateInputType = {
   id?: true;
-  fullName?: true;
+  name?: true;
   phoneNumber?: true;
   address?: true;
   email?: true;
@@ -125,7 +125,7 @@ export type PatientMaxAggregateInputType = {
 
 export type PatientCountAggregateInputType = {
   id?: true;
-  fullName?: true;
+  name?: true;
   phoneNumber?: true;
   address?: true;
   email?: true;
@@ -235,7 +235,7 @@ export type PatientGroupByArgs<
 
 export type PatientGroupByOutputType = {
   id: string;
-  fullName: string;
+  name: string;
   phoneNumber: string;
   address: string;
   email: string;
@@ -272,7 +272,7 @@ export type PatientWhereInput = {
   OR?: Prisma.PatientWhereInput[];
   NOT?: Prisma.PatientWhereInput | Prisma.PatientWhereInput[];
   id?: Prisma.StringFilter<'Patient'> | string;
-  fullName?: Prisma.StringFilter<'Patient'> | string;
+  name?: Prisma.StringFilter<'Patient'> | string;
   phoneNumber?: Prisma.StringFilter<'Patient'> | string;
   address?: Prisma.StringFilter<'Patient'> | string;
   email?: Prisma.StringFilter<'Patient'> | string;
@@ -284,11 +284,12 @@ export type PatientWhereInput = {
   isActive?: Prisma.BoolFilter<'Patient'> | boolean;
   createdAt?: Prisma.DateTimeFilter<'Patient'> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<'Patient'> | Date | string;
+  addresses?: Prisma.AddressListRelationFilter;
 };
 
 export type PatientOrderByWithRelationInput = {
   id?: Prisma.SortOrder;
-  fullName?: Prisma.SortOrder;
+  name?: Prisma.SortOrder;
   phoneNumber?: Prisma.SortOrder;
   address?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
@@ -300,6 +301,7 @@ export type PatientOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
+  addresses?: Prisma.AddressOrderByRelationAggregateInput;
 };
 
 export type PatientWhereUniqueInput = Prisma.AtLeast<
@@ -309,7 +311,7 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.PatientWhereInput | Prisma.PatientWhereInput[];
     OR?: Prisma.PatientWhereInput[];
     NOT?: Prisma.PatientWhereInput | Prisma.PatientWhereInput[];
-    fullName?: Prisma.StringFilter<'Patient'> | string;
+    name?: Prisma.StringFilter<'Patient'> | string;
     phoneNumber?: Prisma.StringFilter<'Patient'> | string;
     address?: Prisma.StringFilter<'Patient'> | string;
     profile?: Prisma.StringFilter<'Patient'> | string;
@@ -320,13 +322,14 @@ export type PatientWhereUniqueInput = Prisma.AtLeast<
     isActive?: Prisma.BoolFilter<'Patient'> | boolean;
     createdAt?: Prisma.DateTimeFilter<'Patient'> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<'Patient'> | Date | string;
+    addresses?: Prisma.AddressListRelationFilter;
   },
   'id' | 'email'
 >;
 
 export type PatientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder;
-  fullName?: Prisma.SortOrder;
+  name?: Prisma.SortOrder;
   phoneNumber?: Prisma.SortOrder;
   address?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
@@ -354,7 +357,7 @@ export type PatientScalarWhereWithAggregatesInput = {
     | Prisma.PatientScalarWhereWithAggregatesInput
     | Prisma.PatientScalarWhereWithAggregatesInput[];
   id?: Prisma.StringWithAggregatesFilter<'Patient'> | string;
-  fullName?: Prisma.StringWithAggregatesFilter<'Patient'> | string;
+  name?: Prisma.StringWithAggregatesFilter<'Patient'> | string;
   phoneNumber?: Prisma.StringWithAggregatesFilter<'Patient'> | string;
   address?: Prisma.StringWithAggregatesFilter<'Patient'> | string;
   email?: Prisma.StringWithAggregatesFilter<'Patient'> | string;
@@ -370,7 +373,7 @@ export type PatientScalarWhereWithAggregatesInput = {
 
 export type PatientCreateInput = {
   id?: string;
-  fullName: string;
+  name: string;
   phoneNumber: string;
   address: string;
   email: string;
@@ -382,11 +385,12 @@ export type PatientCreateInput = {
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  addresses?: Prisma.AddressCreateNestedManyWithoutPatientInput;
 };
 
 export type PatientUncheckedCreateInput = {
   id?: string;
-  fullName: string;
+  name: string;
   phoneNumber: string;
   address: string;
   email: string;
@@ -398,11 +402,12 @@ export type PatientUncheckedCreateInput = {
   isActive?: boolean;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+  addresses?: Prisma.AddressUncheckedCreateNestedManyWithoutPatientInput;
 };
 
 export type PatientUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string;
   address?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -414,11 +419,12 @@ export type PatientUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  addresses?: Prisma.AddressUpdateManyWithoutPatientNestedInput;
 };
 
 export type PatientUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string;
   address?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -430,11 +436,12 @@ export type PatientUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  addresses?: Prisma.AddressUncheckedUpdateManyWithoutPatientNestedInput;
 };
 
 export type PatientCreateManyInput = {
   id?: string;
-  fullName: string;
+  name: string;
   phoneNumber: string;
   address: string;
   email: string;
@@ -450,7 +457,7 @@ export type PatientCreateManyInput = {
 
 export type PatientUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string;
   address?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -466,7 +473,7 @@ export type PatientUpdateManyMutationInput = {
 
 export type PatientUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
   phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string;
   address?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -480,9 +487,14 @@ export type PatientUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
 
+export type PatientScalarRelationFilter = {
+  is?: Prisma.PatientWhereInput;
+  isNot?: Prisma.PatientWhereInput;
+};
+
 export type PatientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder;
-  fullName?: Prisma.SortOrder;
+  name?: Prisma.SortOrder;
   phoneNumber?: Prisma.SortOrder;
   address?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
@@ -502,7 +514,7 @@ export type PatientAvgOrderByAggregateInput = {
 
 export type PatientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder;
-  fullName?: Prisma.SortOrder;
+  name?: Prisma.SortOrder;
   phoneNumber?: Prisma.SortOrder;
   address?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
@@ -518,7 +530,7 @@ export type PatientMaxOrderByAggregateInput = {
 
 export type PatientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder;
-  fullName?: Prisma.SortOrder;
+  name?: Prisma.SortOrder;
   phoneNumber?: Prisma.SortOrder;
   address?: Prisma.SortOrder;
   email?: Prisma.SortOrder;
@@ -536,6 +548,32 @@ export type PatientSumOrderByAggregateInput = {
   weight?: Prisma.SortOrder;
 };
 
+export type PatientCreateNestedOneWithoutAddressesInput = {
+  create?: Prisma.XOR<
+    Prisma.PatientCreateWithoutAddressesInput,
+    Prisma.PatientUncheckedCreateWithoutAddressesInput
+  >;
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutAddressesInput;
+  connect?: Prisma.PatientWhereUniqueInput;
+};
+
+export type PatientUpdateOneRequiredWithoutAddressesNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.PatientCreateWithoutAddressesInput,
+    Prisma.PatientUncheckedCreateWithoutAddressesInput
+  >;
+  connectOrCreate?: Prisma.PatientCreateOrConnectWithoutAddressesInput;
+  upsert?: Prisma.PatientUpsertWithoutAddressesInput;
+  connect?: Prisma.PatientWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.PatientUpdateToOneWithWhereWithoutAddressesInput,
+      Prisma.PatientUpdateWithoutAddressesInput
+    >,
+    Prisma.PatientUncheckedUpdateWithoutAddressesInput
+  >;
+};
+
 export type EnumgenderFieldUpdateOperationsInput = {
   set?: $Enums.gender;
 };
@@ -548,13 +586,143 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number;
 };
 
+export type PatientCreateWithoutAddressesInput = {
+  id?: string;
+  name: string;
+  phoneNumber: string;
+  address: string;
+  email: string;
+  profile: string;
+  dateOfBirth: Date | string;
+  gender: $Enums.gender;
+  bloodGroup: string;
+  weight: number;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type PatientUncheckedCreateWithoutAddressesInput = {
+  id?: string;
+  name: string;
+  phoneNumber: string;
+  address: string;
+  email: string;
+  profile: string;
+  dateOfBirth: Date | string;
+  gender: $Enums.gender;
+  bloodGroup: string;
+  weight: number;
+  isActive?: boolean;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type PatientCreateOrConnectWithoutAddressesInput = {
+  where: Prisma.PatientWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.PatientCreateWithoutAddressesInput,
+    Prisma.PatientUncheckedCreateWithoutAddressesInput
+  >;
+};
+
+export type PatientUpsertWithoutAddressesInput = {
+  update: Prisma.XOR<
+    Prisma.PatientUpdateWithoutAddressesInput,
+    Prisma.PatientUncheckedUpdateWithoutAddressesInput
+  >;
+  create: Prisma.XOR<
+    Prisma.PatientCreateWithoutAddressesInput,
+    Prisma.PatientUncheckedCreateWithoutAddressesInput
+  >;
+  where?: Prisma.PatientWhereInput;
+};
+
+export type PatientUpdateToOneWithWhereWithoutAddressesInput = {
+  where?: Prisma.PatientWhereInput;
+  data: Prisma.XOR<
+    Prisma.PatientUpdateWithoutAddressesInput,
+    Prisma.PatientUncheckedUpdateWithoutAddressesInput
+  >;
+};
+
+export type PatientUpdateWithoutAddressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string;
+  address?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  profile?: Prisma.StringFieldUpdateOperationsInput | string;
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  gender?: Prisma.EnumgenderFieldUpdateOperationsInput | $Enums.gender;
+  bloodGroup?: Prisma.StringFieldUpdateOperationsInput | string;
+  weight?: Prisma.FloatFieldUpdateOperationsInput | number;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type PatientUncheckedUpdateWithoutAddressesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  phoneNumber?: Prisma.StringFieldUpdateOperationsInput | string;
+  address?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  profile?: Prisma.StringFieldUpdateOperationsInput | string;
+  dateOfBirth?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  gender?: Prisma.EnumgenderFieldUpdateOperationsInput | $Enums.gender;
+  bloodGroup?: Prisma.StringFieldUpdateOperationsInput | string;
+  weight?: Prisma.FloatFieldUpdateOperationsInput | number;
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+/**
+ * Count Type PatientCountOutputType
+ */
+
+export type PatientCountOutputType = {
+  addresses: number;
+};
+
+export type PatientCountOutputTypeSelect<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  addresses?: boolean | PatientCountOutputTypeCountAddressesArgs;
+};
+
+/**
+ * PatientCountOutputType without action
+ */
+export type PatientCountOutputTypeDefaultArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the PatientCountOutputType
+   */
+  select?: Prisma.PatientCountOutputTypeSelect<ExtArgs> | null;
+};
+
+/**
+ * PatientCountOutputType without action
+ */
+export type PatientCountOutputTypeCountAddressesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.AddressWhereInput;
+};
+
 export type PatientSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
-    fullName?: boolean;
+    name?: boolean;
     phoneNumber?: boolean;
     address?: boolean;
     email?: boolean;
@@ -566,6 +734,8 @@ export type PatientSelect<
     isActive?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
+    addresses?: boolean | Prisma.Patient$addressesArgs<ExtArgs>;
+    _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs['result']['patient']
 >;
@@ -576,7 +746,7 @@ export type PatientSelectCreateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
-    fullName?: boolean;
+    name?: boolean;
     phoneNumber?: boolean;
     address?: boolean;
     email?: boolean;
@@ -598,7 +768,7 @@ export type PatientSelectUpdateManyAndReturn<
 > = runtime.Types.Extensions.GetSelect<
   {
     id?: boolean;
-    fullName?: boolean;
+    name?: boolean;
     phoneNumber?: boolean;
     address?: boolean;
     email?: boolean;
@@ -616,7 +786,7 @@ export type PatientSelectUpdateManyAndReturn<
 
 export type PatientSelectScalar = {
   id?: boolean;
-  fullName?: boolean;
+  name?: boolean;
   phoneNumber?: boolean;
   address?: boolean;
   email?: boolean;
@@ -635,7 +805,7 @@ export type PatientOmit<
     runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
   | 'id'
-  | 'fullName'
+  | 'name'
   | 'phoneNumber'
   | 'address'
   | 'email'
@@ -649,17 +819,34 @@ export type PatientOmit<
   | 'updatedAt',
   ExtArgs['result']['patient']
 >;
+export type PatientInclude<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  addresses?: boolean | Prisma.Patient$addressesArgs<ExtArgs>;
+  _count?: boolean | Prisma.PatientCountOutputTypeDefaultArgs<ExtArgs>;
+};
+export type PatientIncludeCreateManyAndReturn<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {};
+export type PatientIncludeUpdateManyAndReturn<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {};
 
 export type $PatientPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
   name: 'Patient';
-  objects: {};
+  objects: {
+    addresses: Prisma.$AddressPayload<ExtArgs>[];
+  };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
       id: string;
-      fullName: string;
+      name: string;
       phoneNumber: string;
       address: string;
       email: string;
@@ -1221,6 +1408,17 @@ export interface Prisma__PatientClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: 'PrismaPromise';
+  addresses<T extends Prisma.Patient$addressesArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Patient$addressesArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$AddressPayload<ExtArgs>,
+        T,
+        'findMany',
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1264,7 +1462,7 @@ export interface Prisma__PatientClient<
  */
 export interface PatientFieldRefs {
   readonly id: Prisma.FieldRef<'Patient', 'String'>;
-  readonly fullName: Prisma.FieldRef<'Patient', 'String'>;
+  readonly name: Prisma.FieldRef<'Patient', 'String'>;
   readonly phoneNumber: Prisma.FieldRef<'Patient', 'String'>;
   readonly address: Prisma.FieldRef<'Patient', 'String'>;
   readonly email: Prisma.FieldRef<'Patient', 'String'>;
@@ -1295,6 +1493,10 @@ export type PatientFindUniqueArgs<
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
+  /**
    * Filter, which Patient to fetch.
    */
   where: Prisma.PatientWhereUniqueInput;
@@ -1316,6 +1518,10 @@ export type PatientFindUniqueOrThrowArgs<
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
+  /**
    * Filter, which Patient to fetch.
    */
   where: Prisma.PatientWhereUniqueInput;
@@ -1336,6 +1542,10 @@ export type PatientFindFirstArgs<
    * Omit specific fields from the Patient
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
   /**
    * Filter, which Patient to fetch.
    */
@@ -1390,6 +1600,10 @@ export type PatientFindFirstOrThrowArgs<
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
+  /**
    * Filter, which Patient to fetch.
    */
   where?: Prisma.PatientWhereInput;
@@ -1443,6 +1657,10 @@ export type PatientFindManyArgs<
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
+  /**
    * Filter, which Patients to fetch.
    */
   where?: Prisma.PatientWhereInput;
@@ -1495,6 +1713,10 @@ export type PatientCreateArgs<
    * Omit specific fields from the Patient
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
   /**
    * The data needed to create a Patient.
    */
@@ -1555,6 +1777,10 @@ export type PatientUpdateArgs<
    * Omit specific fields from the Patient
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
   /**
    * The data needed to update a Patient.
    */
@@ -1640,6 +1866,10 @@ export type PatientUpsertArgs<
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
+  /**
    * The filter to search for the Patient to update in case it exists.
    */
   where: Prisma.PatientWhereUniqueInput;
@@ -1675,6 +1905,10 @@ export type PatientDeleteArgs<
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
+  /**
    * Filter which Patient to delete.
    */
   where: Prisma.PatientWhereUniqueInput;
@@ -1698,6 +1932,35 @@ export type PatientDeleteManyArgs<
 };
 
 /**
+ * Patient.addresses
+ */
+export type Patient$addressesArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Address
+   */
+  select?: Prisma.AddressSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Address
+   */
+  omit?: Prisma.AddressOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AddressInclude<ExtArgs> | null;
+  where?: Prisma.AddressWhereInput;
+  orderBy?:
+    | Prisma.AddressOrderByWithRelationInput
+    | Prisma.AddressOrderByWithRelationInput[];
+  cursor?: Prisma.AddressWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.AddressScalarFieldEnum | Prisma.AddressScalarFieldEnum[];
+};
+
+/**
  * Patient without action
  */
 export type PatientDefaultArgs<
@@ -1712,4 +1975,8 @@ export type PatientDefaultArgs<
    * Omit specific fields from the Patient
    */
   omit?: Prisma.PatientOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PatientInclude<ExtArgs> | null;
 };
