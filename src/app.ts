@@ -6,7 +6,16 @@ import { auth } from './app/lib/auth.js';
 import { toNodeHandler } from 'better-auth/node';
 import { appRouter } from './app/routes/index.js';
 import { notFoundHandler } from './app/middleware/notFoundHandler.js';
+import cors from 'cors';
 const app: Application = express();
+app.use(
+  cors({
+    origin: [envConfig.FRONTEND_URL, envConfig.BETTER_AUTH_URL],
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+);
 app.all('/api/auth', toNodeHandler(auth));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
