@@ -1,9 +1,9 @@
 import status from 'http-status';
-import { catchAcync } from '../../../shared/catchAsync';
 import { sendResponse } from '../../../shared/sendResponse';
 import { authServices } from './auth.service';
+import { catchAsync } from '../../../shared/catchAsync';
 
-const registerUser = catchAcync(async (req, res) => {
+const registerUser = catchAsync(async (req, res) => {
   console.log(req.body);
   const result = await authServices.registerUser(req.body);
   sendResponse(res, {
@@ -13,7 +13,7 @@ const registerUser = catchAcync(async (req, res) => {
     data: result,
   });
 });
-const loginUser = catchAcync(async (req, res) => {
+const loginUser = catchAsync(async (req, res) => {
   console.log(req.body);
   const result = await authServices.loginUser(req.body);
   sendResponse(res, {
