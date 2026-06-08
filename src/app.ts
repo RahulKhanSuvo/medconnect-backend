@@ -5,7 +5,7 @@ import { envConfig } from './config/env.js';
 import { auth } from './app/lib/auth.js';
 import { toNodeHandler } from 'better-auth/node';
 const app: Application = express();
-app.all('/api/auth/*', toNodeHandler(auth));
+app.all('/api/auth', toNodeHandler(auth));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
