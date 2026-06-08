@@ -7,6 +7,7 @@ import { toNodeHandler } from 'better-auth/node';
 import { appRouter } from './app/routes/index.js';
 import { notFoundHandler } from './app/middleware/notFoundHandler.js';
 import cors from 'cors';
+import globalErrorHandler from './app/middleware/globalErrorHandler.js';
 const app: Application = express();
 app.use(
   cors({
@@ -33,5 +34,6 @@ app.get('/', (req: Request, res: Response) => {
   });
 });
 app.use('/api/v1', appRouter);
+app.use(globalErrorHandler);
 app.use(notFoundHandler);
 export default app;
