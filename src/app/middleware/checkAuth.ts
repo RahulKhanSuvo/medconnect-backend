@@ -22,73 +22,61 @@ export const checkAuth =
         throw new Error('Unauthorized access! No session token provided.');
       }
 
-      if (sessionToken) {
-        const sessionExists = await prisma.session.findFirst({
-          where: {
-            token: sessionToken,
-            expiresAt: {
-              gt: new Date(),
-            },
+      const sessionExists = await prisma.session.findFirst({
+        where: {
+          token: sessionToken,
+          expiresAt: {
+            gt: new Date(),
           },
-          include: {
-            user: true,
-          },
-        });
+        },
+        include: {
+          user: true,
+        },
+      });
 
-        if (sessionExists && sessionExists.user) {
-          const user = sessionExists.user;
+      if (sessionExists && sessionExists.user) {
+        const user = sessionExists.user;
 
-          const now = new Date();
-          const expiresAt = new Date(sessionExists.expiresAt);
-          const createdAt = new Date(sessionExists.createdAt);
+        const now = new Date();
+        const expiresAt = new Date(sessionExists.expiresAt);
+        const createdAt = new Date(sessionExists.createdAt);
 
-          const sessionLifeTime = expiresAt.getTime() - createdAt.getTime();
-          const timeRemaining = expiresAt.getTime() - now.getTime();
-          const percentRemaining = (timeRemaining / sessionLifeTime) * 100;
+        const sessionLifeTime = expiresAt.getTime() - createdAt.getTime();
+        const timeRemaining = expiresAt.getTime() - now.getTime();
+        const percentRemaining = (timeRemaining / sessionLifeTime) * 100;
 
-          if (percentRemaining < 20) {
-            res.setHeader('X-Session-Refresh', 'true');
-            res.setHeader('X-Session-Expires-At', expiresAt.toISOString());
-            res.setHeader('X-Time-Remaining', timeRemaining.toString());
+        if (percentRemaining < 20) {
+          res.setHeader('X-Session-Refresh', 'true');
+          res.setHeader('X-Session-Expires-At', expiresAt.toISOString());
+          res.setHeader('X-Time-Remaining', timeRemaining.toString());
 
-            console.log('Session Expiring Soon!!');
-          }
-
-          if (
-            user.status === userStatus.BLOCKED ||
-            user.status === userStatus.DELETED
-          ) {
-            throw new AppError(
-              status.UNAUTHORIZED,
-              'Unauthorized access! User is not active.',
-            );
-          }
-
-          if (authRoles.length > 0 && !authRoles.includes(user.role)) {
-            throw new AppError(
-              status.FORBIDDEN,
-              'Forbidden access! You do not have permission to access this resource.',
-            );
-          }
-
-          req.body = {
-            userId: user.id,
-            role: user.role,
-            email: user.email,
-          };
+          console.log('Session Expiring Soon!!');
         }
 
-        const accessToken = CookieUtils.getACookie(req, 'accessToken');
-
-        if (!accessToken) {
+        if (
+          user.status === userStatus.BLOCKED ||
+          user.status === userStatus.DELETED
+        ) {
           throw new AppError(
             status.UNAUTHORIZED,
-            'Unauthorized access! No access token provided.',
+            'Unauthorized access! User is not active.',
           );
         }
+
+        if (authRoles.length > 0 && !authRoles.includes(user.role)) {
+          throw new AppError(
+            status.FORBIDDEN,
+            'Forbidden access! You do not have permission to access this resource.',
+          );
+        }
+
+        req.user = {
+          userId: user.id,
+          role: user.role,
+          email: user.email,
+        };
       }
 
-      //Access Token Verification
       const accessToken = CookieUtils.getACookie(req, 'accessToken');
 
       if (!accessToken) {
@@ -97,6 +85,7 @@ export const checkAuth =
           'Unauthorized access! No access token provided.',
         );
       }
+      //Access Token Verification
 
       const verifiedToken = JwtUtils.verifyToken(
         accessToken,

@@ -44,8 +44,14 @@ const loginUser = async (payload: ILoginType) => {
       password,
     },
   });
-  if (data.user.status === 'BLOCKED')
-    throw new AppError(status.INTERNAL_SERVER_ERROR, 'User is Blocked');
+  if (data.user.status === 'BLOCKED' || data.user.status === 'DELETED') {
+    throw new AppError(
+      status.FORBIDDEN,
+      data.user.status === 'BLOCKED'
+        ? 'User is blocked'
+        : 'User account is deleted',
+    );
+  }
   const useData = {
     id: data.user.id,
     role: data.user.role,
