@@ -3,6 +3,7 @@ import AppError from '../../errors/appError';
 import { auth } from '../../lib/auth';
 import { ILoginType, IRegisterType } from './auth.validation';
 import { prisma } from '../../lib/prisma';
+import { TokenUtils } from '../../utils/tokenUtlits';
 
 const registerUser = async (payload: IRegisterType) => {
   const { name, email, password, role } = payload;
@@ -43,10 +44,25 @@ const loginUser = async (payload: ILoginType) => {
       password,
     },
   });
-  if (data.user.status === 'BLOCKED')
-    throw new AppError(status.INTERNAL_SERVER_ERROR, 'User is Blocked');
+  if (data.user.status === 'BLOCKED' || data.user.status === 'DELETED') {
+    throw new AppError(
+      status.FORBIDDEN,
+      data.user.status === 'BLOCKED'
+        ? 'User is blocked'
+        : 'User account is deleted',
+    );
+  }
+  const useData = {
+    id: data.user.id,
+    role: data.user.role,
+    name: data.user.name,
+    email: data.user.email,
+    status: data.user.status,
+  };
+  const accessToken = TokenUtils.getAccessToken(useData);
+  const refreshToken = TokenUtils.getRefreshToken(useData);
 
-  return data;
+  return { ...data, accessToken, refreshToken };
 };
 export const authServices = {
   registerUser,
