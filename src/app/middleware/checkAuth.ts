@@ -24,7 +24,6 @@ export const checkAuth =
           'Unauthorized access! No session token provided.',
         );
       }
-
       const sessionExists = await prisma.session.findFirst({
         where: {
           token: sessionToken,
@@ -36,6 +35,11 @@ export const checkAuth =
           user: true,
         },
       });
+      if (!sessionExists)
+        throw new AppError(
+          status.UNAUTHORIZED,
+          'Unauthorized access! No session found',
+        );
 
       if (sessionExists && sessionExists.user) {
         const user = sessionExists.user;

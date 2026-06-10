@@ -34,8 +34,20 @@ const loginUser = catchAsync(async (req, res) => {
     },
   });
 });
+const currentUser = catchAsync(async (req, res) => {
+  const user = req.user;
+  console.log({ user });
+  const result = await authServices.currentUser(user);
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'register done',
+    data: result,
+  });
+});
 
 export const authController = {
   registerUser,
   loginUser,
+  currentUser,
 };
