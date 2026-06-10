@@ -53,14 +53,31 @@ const newToken = catchAsync(async (req, res) => {
       status.BAD_REQUEST,
       'Session token and refresh token are required',
     );
-  const result = await authServices.changePassword(
+  const result = await authServices.getNewToken(
     oldRefreshToken,
     oldSessionToken,
   );
   const { accessToken, refreshToken, sessionToken } = result;
   tokenUtils.setAccessTokenOnCookie(res, accessToken);
   tokenUtils.setRefreshTokenOnCookie(res, refreshToken);
-  tokenUtils.setBatterAuthSessionOnCookie(res, sessionToken!);
+  tokenUtils.setBatterAuthSessionOnCookie(res, sessionToken);
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Password change successfully',
+    data: result,
+  });
+});
+// change password
+const changePassword = catchAsync(async (req, res) => {
+  const sessionToken = req.cookies.batter_auth_session_token;
+  if (!sessionToken)
+    throw new AppError(status.BAD_REQUEST, 'Session token is required');
+  const result = await authServices.changePassword(req.body, sessionToken);
+  const { accessToken, refreshToken, token } = result;
+  tokenUtils.setAccessTokenOnCookie(res, accessToken);
+  tokenUtils.setRefreshTokenOnCookie(res, refreshToken);
+  tokenUtils.setBatterAuthSessionOnCookie(res, token!);
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
@@ -74,4 +91,5 @@ export const authController = {
   loginUser,
   currentUser,
   newToken,
+  changePassword,
 };

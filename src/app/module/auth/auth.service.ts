@@ -163,7 +163,7 @@ const changePassword = async (
   return {
     accessToken,
     refreshToken,
-    sessionToken: result.token,
+    token: result.token,
   };
 };
 
