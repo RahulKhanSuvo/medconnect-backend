@@ -2,7 +2,8 @@ import status from 'http-status';
 import { sendResponse } from '../../../shared/sendResponse';
 import { authServices } from './auth.service';
 import { catchAsync } from '../../../shared/catchAsync';
-import { TokenUtils } from '../../utils/tokenUtils';
+import { tokenUtils } from '../../utils/tokenUtils';
+import AppError from '../../errors/appError';
 
 const registerUser = catchAsync(async (req, res) => {
   console.log(req.body);
@@ -19,9 +20,9 @@ const loginUser = catchAsync(async (req, res) => {
   const result = await authServices.loginUser(req.body);
   const { accessToken, refreshToken, token, ...data } = result;
 
-  TokenUtils.setAccessTokenOnCookie(res, accessToken);
-  TokenUtils.setRefreshTokenOnCookie(res, refreshToken);
-  TokenUtils.setBatterAuthSessionOnCookie(res, token);
+  tokenUtils.setAccessTokenOnCookie(res, accessToken);
+  tokenUtils.setRefreshTokenOnCookie(res, refreshToken);
+  tokenUtils.setBatterAuthSessionOnCookie(res, token);
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
@@ -36,7 +37,6 @@ const loginUser = catchAsync(async (req, res) => {
 });
 const currentUser = catchAsync(async (req, res) => {
   const user = req.user;
-  console.log({ user });
   const result = await authServices.currentUser(user);
   sendResponse(res, {
     statusCode: status.OK,
@@ -45,9 +45,29 @@ const currentUser = catchAsync(async (req, res) => {
     data: result,
   });
 });
+const newToken = catchAsync(async (req, res) => {
+  const oldRefreshToken = req.cookies.refreshToken;
+  const oldSessionToken = req.cookies.batter_auth_session_token;
+  if (!oldRefreshToken || !oldSessionToken)
+    throw new AppError(
+      status.BAD_REQUEST,
+      'Session token and refresh token are required',
+    );
+  const result = await authServices.changePassword(
+    oldRefreshToken,
+    oldSessionToken,
+  );
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Password change successfully',
+    data: result,
+  });
+});
 
 export const authController = {
   registerUser,
   loginUser,
   currentUser,
+  newToken,
 };

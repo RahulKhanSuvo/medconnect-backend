@@ -13,14 +13,20 @@ const registerSchema = z.object({
     Role.SUPER_ADMIN,
   ]),
 });
+const changePasswordSchema = z.object({
+  newPassword: z.string(),
+  currentPassword: z.string(),
+});
 export type IRegisterType = z.infer<typeof registerSchema>;
 // login
 const loginSchema = z.object({
   email: z.email('invalid email address'),
   password: z.string().min(6, 'password must be 6 character'),
 });
+export type IChangePassword = z.infer<typeof changePasswordSchema>;
 export type ILoginType = z.infer<typeof loginSchema>;
 export const authValidation = {
   registerSchema,
   loginSchema,
+  changePasswordSchema,
 };

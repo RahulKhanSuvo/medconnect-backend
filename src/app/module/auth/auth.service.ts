@@ -1,7 +1,7 @@
 import status from 'http-status';
 import AppError from '../../errors/appError';
 import { auth } from '../../lib/auth';
-import { ILoginType, IRegisterType } from './auth.validation';
+import { IChangePassword, ILoginType, IRegisterType } from './auth.validation';
 import { prisma } from '../../lib/prisma';
 import { tokenUtils } from '../../utils/tokenUtils';
 import { IRequestUser } from '../../interfaces';
@@ -124,9 +124,54 @@ const getNewToken = async (refreshToken: string, sessionToken: string) => {
     sessionToken: token,
   };
 };
+const changePassword = async (
+  payload: IChangePassword,
+  sessionToken: string,
+) => {
+  const session = await auth.api.getSession({
+    headers: new Headers({
+      Authorization: `Bearer ${sessionToken}`,
+    }),
+  });
+  if (!session) {
+    throw new AppError(status.UNAUTHORIZED, 'Invalid Session');
+  }
+  const result = await auth.api.changePassword({
+    body: {
+      currentPassword: payload.currentPassword,
+      newPassword: payload.newPassword,
+      revokeOtherSessions: true,
+    },
+    headers: new Headers({
+      Authorization: `Bearer ${sessionToken}`,
+    }),
+  });
+  const userData = {
+    id: session.user.id,
+    role: session.user.role,
+    name: session.user.name,
+    email: session.user.email,
+    status: session.user.status,
+  };
+  const accessToken = tokenUtils.getAccessToken(userData);
+
+  const refreshToken = tokenUtils.getRefreshToken(userData);
+  if (!result) {
+    throw new AppError(status.BAD_REQUEST, 'Failed to change password');
+  }
+
+  return {
+    accessToken,
+    refreshToken,
+    sessionToken: result.token,
+  };
+  return result;
+};
+
 export const authServices = {
   registerUser,
   loginUser,
   currentUser,
   getNewToken,
+  changePassword,
 };
