@@ -94,7 +94,7 @@ const logOut = catchAsync(async (req, res) => {
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
-    message: 'Password change successfully',
+    message: 'Logout successfully',
     data: result,
   });
 });
