@@ -16,4 +16,5 @@ router.post(
   authController.loginUser,
 );
 router.get('/me', checkAuth(), authController.currentUser);
+router.post('/refresh-token', authController.newToken);
 export const authRoutes = router;
