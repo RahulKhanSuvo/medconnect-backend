@@ -2,7 +2,7 @@ import status from 'http-status';
 import { sendResponse } from '../../../shared/sendResponse';
 import { authServices } from './auth.service';
 import { catchAsync } from '../../../shared/catchAsync';
-import { TokenUtils } from '../../utils/tokenUtlits';
+import { TokenUtils } from '../../utils/tokenUtils';
 
 const registerUser = catchAsync(async (req, res) => {
   console.log(req.body);
@@ -41,7 +41,7 @@ const currentUser = catchAsync(async (req, res) => {
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
-    message: 'register done',
+    message: 'Current user retrieved successfully',
     data: result,
   });
 });

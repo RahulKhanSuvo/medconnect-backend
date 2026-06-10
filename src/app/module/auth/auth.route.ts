@@ -3,7 +3,6 @@ import { authController } from './auth.controller';
 import { validateRequest } from '../../middleware/validateRequest';
 import { authValidation } from './auth.validation';
 import { checkAuth } from '../../middleware/checkAuth';
-import { Role } from '../../../generated/prisma/enums';
 
 const router = Router();
 router.post(
@@ -16,5 +15,5 @@ router.post(
   validateRequest(authValidation.loginSchema),
   authController.loginUser,
 );
-router.get('/me', checkAuth(Role.PATIENT), authController.currentUser);
+router.get('/me', checkAuth(), authController.currentUser);
 export const authRoutes = router;
