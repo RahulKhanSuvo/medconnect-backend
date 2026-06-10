@@ -85,6 +85,19 @@ const changePassword = catchAsync(async (req, res) => {
     data: result,
   });
 });
+// logout
+const logOut = catchAsync(async (req, res) => {
+  const sessionToken = req.cookies.batter_auth_session_token;
+  if (!sessionToken)
+    throw new AppError(status.BAD_REQUEST, 'Session token is required');
+  const result = await authServices.logOut(sessionToken);
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Password change successfully',
+    data: result,
+  });
+});
 
 export const authController = {
   registerUser,
@@ -92,4 +105,5 @@ export const authController = {
   currentUser,
   newToken,
   changePassword,
+  logOut,
 };

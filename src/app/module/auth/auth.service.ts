@@ -166,6 +166,15 @@ const changePassword = async (
     token: result.token,
   };
 };
+const logOut = async (sessionToken: string) => {
+  const result = await auth.api.signOut({
+    headers: new Headers({
+      Authorization: `Bearer ${sessionToken}`,
+    }),
+  });
+  if (!result) throw new AppError(status.BAD_REQUEST, 'Logout failed');
+  return result;
+};
 
 export const authServices = {
   registerUser,
@@ -173,4 +182,5 @@ export const authServices = {
   currentUser,
   getNewToken,
   changePassword,
+  logOut,
 };
