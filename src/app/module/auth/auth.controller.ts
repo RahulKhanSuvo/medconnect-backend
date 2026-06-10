@@ -57,6 +57,10 @@ const newToken = catchAsync(async (req, res) => {
     oldRefreshToken,
     oldSessionToken,
   );
+  const { accessToken, refreshToken, sessionToken } = result;
+  tokenUtils.setAccessTokenOnCookie(res, accessToken);
+  tokenUtils.setRefreshTokenOnCookie(res, refreshToken);
+  tokenUtils.setBatterAuthSessionOnCookie(res, sessionToken!);
   sendResponse(res, {
     statusCode: status.OK,
     success: true,

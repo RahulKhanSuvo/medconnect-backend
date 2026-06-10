@@ -165,7 +165,6 @@ const changePassword = async (
     refreshToken,
     sessionToken: result.token,
   };
-  return result;
 };
 
 export const authServices = {
