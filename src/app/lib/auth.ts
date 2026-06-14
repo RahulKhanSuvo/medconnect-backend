@@ -3,7 +3,8 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { prisma } from './prisma';
 import { envConfig } from '../../config/env';
 import { Role, userStatus } from '../../generated/prisma/enums';
-
+import { bearer, emailOTP } from 'better-auth/plugins';
+import { sendEmail } from '../utils/email';
 export const auth = betterAuth({
   baseURL: envConfig.BETTER_AUTH_URL,
   secret: envConfig.BETTER_AUTH_SECRET,
@@ -27,4 +28,67 @@ export const auth = betterAuth({
       },
     },
   },
+  emailVerification: {
+    sendOnSignIn: true,
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+  },
+  plugins: [
+    bearer(),
+    emailOTP({
+      overrideDefaultEmailVerification: true,
+      async sendVerificationOTP({ email, otp, type }) {
+        if (type === 'email-verification') {
+          const user = await prisma.user.findFirst({
+            where: { email },
+          });
+          if (!user) {
+            console.error(
+              `User with email ${email} not found. Cannot send verification OTP.`,
+            );
+            return;
+          }
+          if (user && !user.emailVerified) {
+            console.log(`Sending verification OTP to ${email}`);
+            await sendEmail({
+              to: email,
+              subject: 'Verify your email',
+              templateName: 'otp',
+              templateData: {
+                name: user.name,
+                otp,
+              },
+            });
+          } else {
+            throw new Error('User is already verified');
+          }
+        }
+        if (type === 'forget-password') {
+          const user = await prisma.user.findFirst({
+            where: { email },
+          });
+          if (!user) {
+            console.error(
+              `User with email ${email} not found. Cannot send verification OTP.`,
+            );
+            return;
+          }
+          if (user) {
+            console.log(`Sending verification OTP to ${email}`);
+            await sendEmail({
+              to: email,
+              subject: 'Forget your password',
+              templateName: 'otp',
+              templateData: {
+                name: user.name,
+                otp,
+              },
+            });
+          }
+        }
+      },
+      expiresIn: 2 * 60,
+      otpLength: 6,
+    }),
+  ],
 });
