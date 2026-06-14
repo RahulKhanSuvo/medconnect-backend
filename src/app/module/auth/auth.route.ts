@@ -3,6 +3,7 @@ import { authController } from './auth.controller';
 import { validateRequest } from '../../middleware/validateRequest';
 import { authValidation } from './auth.validation';
 import { checkAuth } from '../../middleware/checkAuth';
+import { Role } from '../../../generated/prisma/enums';
 
 const router = Router();
 router.post(
@@ -17,5 +18,15 @@ router.post(
 );
 router.get('/me', checkAuth(), authController.currentUser);
 router.post('/refresh-token', authController.newToken);
-router.post('/change-password', authController.changePassword);
+router.post(
+  '/change-password',
+  checkAuth(
+    Role.CLINIC,
+    Role.DOCTOR,
+    Role.NURSE,
+    Role.PATIENT,
+    Role.SUPER_ADMIN,
+  ),
+  authController.changePassword,
+);
 export const authRoutes = router;
