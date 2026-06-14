@@ -29,4 +29,15 @@ router.post(
   ),
   authController.changePassword,
 );
+router.post(
+  '/logout',
+  checkAuth(
+    Role.CLINIC,
+    Role.DOCTOR,
+    Role.NURSE,
+    Role.PATIENT,
+    Role.SUPER_ADMIN,
+  ),
+  authController.logOut,
+);
 export const authRoutes = router;
