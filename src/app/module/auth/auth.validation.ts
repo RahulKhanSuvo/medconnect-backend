@@ -14,8 +14,8 @@ const registerSchema = z.object({
   ]),
 });
 const changePasswordSchema = z.object({
-  newPassword: z.string(),
-  currentPassword: z.string(),
+  newPassword: z.string().min(6, 'password must be 6 character'),
+  currentPassword: z.string().min(6, 'password must be 6 character'),
 });
 export type IRegisterType = z.infer<typeof registerSchema>;
 // login

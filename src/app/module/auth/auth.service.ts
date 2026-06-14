@@ -98,11 +98,11 @@ const getNewToken = async (refreshToken: string, sessionToken: string) => {
   const data = verifiedRefreshToken.data as JwtPayload;
 
   const useData = {
-    id: data.user.id,
-    role: data.user.role,
-    name: data.user.name,
-    email: data.user.email,
-    status: data.user.status,
+    id: data.id,
+    role: data.role,
+    name: data.name,
+    email: data.email,
+    status: data.status,
   };
   const newAccessToken = tokenUtils.getAccessToken(useData);
   const newRefreshToken = tokenUtils.getRefreshToken(useData);
