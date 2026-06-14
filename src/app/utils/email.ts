@@ -8,7 +8,7 @@ import AppError from '../errors/appError';
 
 const transporter = nodemailer.createTransport({
   host: envConfig.EMAIL_SENDER_SMTP_HOST,
-  secure: true,
+  secure: Number(envConfig.EMAIL_SENDER_SMTP_PORT) === 465,
   auth: {
     user: envConfig.EMAIL_SENDER_SMTP_USER,
     pass: envConfig.EMAIL_SENDER_SMTP_PASS,
