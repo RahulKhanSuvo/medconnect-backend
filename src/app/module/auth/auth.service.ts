@@ -209,6 +209,29 @@ const forgetPassword = async (email: string) => {
     },
   });
 };
+const resetPassword = async (
+  email: string,
+  otp: string,
+  newPassword: string,
+) => {
+  const isUserExists = await prisma.user.findUnique({
+    where: { email },
+  });
+  if (!isUserExists) throw new AppError(status.NOT_FOUND, 'User not found');
+  if (isUserExists.status === 'BLOCKED')
+    throw new AppError(status.FORBIDDEN, 'User is blocked');
+  if (isUserExists.emailVerified === false)
+    throw new AppError(status.FORBIDDEN, 'Email is not verified');
+  const result = await auth.api.resetPasswordEmailOTP({
+    body: {
+      email,
+      otp,
+      password: newPassword,
+    },
+  });
+  if (!result)
+    throw new AppError(status.BAD_REQUEST, 'Failed to reset password');
+};
 export const authServices = {
   registerUser,
   loginUser,
@@ -218,4 +241,5 @@ export const authServices = {
   logOut,
   verifyEmail,
   forgetPassword,
+  resetPassword,
 };

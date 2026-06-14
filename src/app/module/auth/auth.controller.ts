@@ -112,6 +112,24 @@ const verifyEmail = catchAsync(async (req, res) => {
     message: 'Email verified successfully',
   });
 });
+const forgetPassword = catchAsync(async (req, res) => {
+  const { email } = req.body;
+  await authServices.forgetPassword(email);
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Password reset email sent successfully',
+  });
+});
+const resetPassword = catchAsync(async (req, res) => {
+  const { email, otp, newPassword } = req.body;
+  await authServices.resetPassword(email, otp, newPassword);
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Password reset successfully',
+  });
+});
 
 export const authController = {
   registerUser,
@@ -121,4 +139,6 @@ export const authController = {
   changePassword,
   logOut,
   verifyEmail,
+  forgetPassword,
+  resetPassword,
 };
