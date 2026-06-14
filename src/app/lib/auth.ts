@@ -13,9 +13,6 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  // emailVerification: {
-  //   autoSignInAfterVerification:true
-  // },
   user: {
     additionalFields: {
       role: {
