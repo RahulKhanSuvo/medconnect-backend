@@ -102,6 +102,16 @@ const logOut = catchAsync(async (req, res) => {
     data: result,
   });
 });
+// email verification
+const verifyEmail = catchAsync(async (req, res) => {
+  const { email, otp } = req.body;
+  await authServices.verifyEmail(email, otp);
+  sendResponse(res, {
+    statusCode: status.OK,
+    success: true,
+    message: 'Email verified successfully',
+  });
+});
 
 export const authController = {
   registerUser,
@@ -110,4 +120,5 @@ export const authController = {
   newToken,
   changePassword,
   logOut,
+  verifyEmail,
 };
