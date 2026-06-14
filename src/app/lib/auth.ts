@@ -3,7 +3,7 @@ import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { prisma } from './prisma';
 import { envConfig } from '../../config/env';
 import { Role, userStatus } from '../../generated/prisma/enums';
-
+import { bearer } from 'better-auth/plugins';
 export const auth = betterAuth({
   baseURL: envConfig.BETTER_AUTH_URL,
   secret: envConfig.BETTER_AUTH_SECRET,
@@ -30,4 +30,5 @@ export const auth = betterAuth({
       },
     },
   },
+  plugins: [bearer()],
 });

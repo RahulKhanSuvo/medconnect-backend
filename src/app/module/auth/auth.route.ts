@@ -27,6 +27,7 @@ router.post(
     Role.PATIENT,
     Role.SUPER_ADMIN,
   ),
+  validateRequest(authValidation.changePasswordSchema),
   authController.changePassword,
 );
 router.post(
