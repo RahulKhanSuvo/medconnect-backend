@@ -221,9 +221,11 @@ const resetPassword = async (
     where: { email },
   });
   if (!isUserExists) throw new AppError(status.NOT_FOUND, 'User not found');
+  if (isUserExists.status === 'DELETED')
+    throw new AppError(status.FORBIDDEN, 'User is deleted');
   if (isUserExists.status === 'BLOCKED')
     throw new AppError(status.FORBIDDEN, 'User is blocked');
-  if (isUserExists.emailVerified === false)
+  if (!isUserExists.emailVerified)
     throw new AppError(status.FORBIDDEN, 'Email is not verified');
   const result = await auth.api.resetPasswordEmailOTP({
     body: {
