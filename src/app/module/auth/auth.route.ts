@@ -16,5 +16,28 @@ router.post(
   validateRequest(authValidation.loginSchema),
   authController.loginUser,
 );
-router.get('/me', checkAuth(Role.PATIENT), authController.currentUser);
+router.get('/me', checkAuth(), authController.currentUser);
+router.post('/refresh-token', authController.newToken);
+router.post(
+  '/change-password',
+  checkAuth(
+    Role.CLINIC,
+    Role.DOCTOR,
+    Role.NURSE,
+    Role.PATIENT,
+    Role.SUPER_ADMIN,
+  ),
+  authController.changePassword,
+);
+router.post(
+  '/logout',
+  checkAuth(
+    Role.CLINIC,
+    Role.DOCTOR,
+    Role.NURSE,
+    Role.PATIENT,
+    Role.SUPER_ADMIN,
+  ),
+  authController.logOut,
+);
 export const authRoutes = router;

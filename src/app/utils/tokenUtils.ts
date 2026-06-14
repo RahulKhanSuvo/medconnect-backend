@@ -54,7 +54,7 @@ const setBatterAuthSessionOnCookie = (res: Response, token: string) => {
     maxAge: ms(envConfig.BATTER_AUTH_SESSION_EXPIRE_IN as StringValue),
   });
 };
-export const TokenUtils = {
+export const tokenUtils = {
   getAccessToken,
   getRefreshToken,
   setAccessTokenOnCookie,

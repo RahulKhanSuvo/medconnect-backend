@@ -1,11 +1,14 @@
 import status from 'http-status';
 import AppError from '../../errors/appError';
 import { auth } from '../../lib/auth';
-import { ILoginType, IRegisterType } from './auth.validation';
+import { IChangePassword, ILoginType, IRegisterType } from './auth.validation';
 import { prisma } from '../../lib/prisma';
-import { TokenUtils } from '../../utils/tokenUtlits';
+import { tokenUtils } from '../../utils/tokenUtils';
 import { IRequestUser } from '../../interfaces';
-
+import { JwtUtils } from '../../utils/jwtUtils';
+import { envConfig } from '../../../config/env';
+import { JwtPayload } from 'jsonwebtoken';
+import ms, { StringValue } from 'ms';
 const registerUser = async (payload: IRegisterType) => {
   const { name, email, password, role } = payload;
   const data = await auth.api.signUpEmail({
@@ -60,8 +63,8 @@ const loginUser = async (payload: ILoginType) => {
     email: data.user.email,
     status: data.user.status,
   };
-  const accessToken = TokenUtils.getAccessToken(useData);
-  const refreshToken = TokenUtils.getRefreshToken(useData);
+  const accessToken = tokenUtils.getAccessToken(useData);
+  const refreshToken = tokenUtils.getRefreshToken(useData);
 
   return { ...data, accessToken, refreshToken };
 };
@@ -77,8 +80,107 @@ const currentUser = async (payload: IRequestUser) => {
   }
   return isUserExists;
 };
+// new token
+const getNewToken = async (refreshToken: string, sessionToken: string) => {
+  const isSessionTokenExists = await prisma.session.findUnique({
+    where: { token: sessionToken },
+    include: { user: true },
+  });
+  if (!isSessionTokenExists)
+    throw new AppError(status.UNAUTHORIZED, 'Invalid session token');
+  const verifiedRefreshToken = JwtUtils.verifyToken(
+    refreshToken,
+    envConfig.REFRESH_TOKEN_SECRET,
+  );
+  if (!verifiedRefreshToken.success && verifiedRefreshToken.error) {
+    throw new AppError(status.UNAUTHORIZED, 'Invalid refresh token');
+  }
+  const data = verifiedRefreshToken.data as JwtPayload;
+
+  const useData = {
+    id: data.id,
+    role: data.role,
+    name: data.name,
+    email: data.email,
+    status: data.status,
+  };
+  const newAccessToken = tokenUtils.getAccessToken(useData);
+  const newRefreshToken = tokenUtils.getRefreshToken(useData);
+  const { token } = await prisma.session.update({
+    where: {
+      token: sessionToken,
+    },
+    data: {
+      token: sessionToken,
+      expiresAt: new Date(
+        Date.now() + ms(envConfig.BATTER_AUTH_SESSION_EXPIRE_IN as StringValue),
+      ),
+      updatedAt: new Date(),
+    },
+  });
+  return {
+    accessToken: newAccessToken,
+    refreshToken: newRefreshToken,
+    sessionToken: token,
+  };
+};
+const changePassword = async (
+  payload: IChangePassword,
+  sessionToken: string,
+) => {
+  const session = await auth.api.getSession({
+    headers: new Headers({
+      Authorization: `Bearer ${sessionToken}`,
+    }),
+  });
+  if (!session) {
+    throw new AppError(status.UNAUTHORIZED, 'Invalid Session');
+  }
+  const result = await auth.api.changePassword({
+    body: {
+      currentPassword: payload.currentPassword,
+      newPassword: payload.newPassword,
+      revokeOtherSessions: true,
+    },
+    headers: new Headers({
+      Authorization: `Bearer ${sessionToken}`,
+    }),
+  });
+  const userData = {
+    id: session.user.id,
+    role: session.user.role,
+    name: session.user.name,
+    email: session.user.email,
+    status: session.user.status,
+  };
+  const accessToken = tokenUtils.getAccessToken(userData);
+
+  const refreshToken = tokenUtils.getRefreshToken(userData);
+  if (!result) {
+    throw new AppError(status.BAD_REQUEST, 'Failed to change password');
+  }
+
+  return {
+    accessToken,
+    refreshToken,
+    token: result.token,
+  };
+};
+const logOut = async (sessionToken: string) => {
+  const result = await auth.api.signOut({
+    headers: new Headers({
+      Authorization: `Bearer ${sessionToken}`,
+    }),
+  });
+  if (!result) throw new AppError(status.BAD_REQUEST, 'Logout failed');
+  return result;
+};
+
 export const authServices = {
   registerUser,
   loginUser,
   currentUser,
+  getNewToken,
+  changePassword,
+  logOut,
 };
