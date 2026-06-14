@@ -4,6 +4,7 @@ import { authServices } from './auth.service';
 import { catchAsync } from '../../../shared/catchAsync';
 import { tokenUtils } from '../../utils/tokenUtils';
 import AppError from '../../errors/appError';
+import { CookieUtils } from '../../utils/cookies';
 
 const registerUser = catchAsync(async (req, res) => {
   console.log(req.body);
@@ -47,7 +48,7 @@ const currentUser = catchAsync(async (req, res) => {
 });
 const newToken = catchAsync(async (req, res) => {
   const oldRefreshToken = req.cookies.refreshToken;
-  const oldSessionToken = req.cookies.batter_auth_session_token;
+  const oldSessionToken = req.cookies['better-auth.session_token'];
   if (!oldRefreshToken || !oldSessionToken)
     throw new AppError(
       status.BAD_REQUEST,
@@ -64,13 +65,13 @@ const newToken = catchAsync(async (req, res) => {
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
-    message: 'Password change successfully',
+    message: 'Tokens changed successfully',
     data: result,
   });
 });
 // change password
 const changePassword = catchAsync(async (req, res) => {
-  const sessionToken = req.cookies.batter_auth_session_token;
+  const sessionToken = req.cookies['better-auth.session_token'];
   if (!sessionToken)
     throw new AppError(status.BAD_REQUEST, 'Session token is required');
   const result = await authServices.changePassword(req.body, sessionToken);
@@ -87,10 +88,13 @@ const changePassword = catchAsync(async (req, res) => {
 });
 // logout
 const logOut = catchAsync(async (req, res) => {
-  const sessionToken = req.cookies.batter_auth_session_token;
+  const sessionToken = req.cookies['better-auth.session_token'];
   if (!sessionToken)
     throw new AppError(status.BAD_REQUEST, 'Session token is required');
   const result = await authServices.logOut(sessionToken);
+  CookieUtils.clearCookie(res, 'accessToken');
+  CookieUtils.clearCookie(res, 'refreshToken');
+  CookieUtils.clearCookie(res, 'better-auth.session_token');
   sendResponse(res, {
     statusCode: status.OK,
     success: true,
