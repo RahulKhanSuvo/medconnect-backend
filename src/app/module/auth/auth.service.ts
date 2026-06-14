@@ -182,7 +182,8 @@ const verifyEmail = async (email: string, otp: string) => {
       otp,
     },
   });
-  if (!result) throw new AppError(status.BAD_REQUEST, 'Failed to verify email');
+  if (!result.status)
+    throw new AppError(status.BAD_REQUEST, 'Failed to verify email');
   if (result.status && !result.user.emailVerified) {
     await prisma.user.update({
       where: {
