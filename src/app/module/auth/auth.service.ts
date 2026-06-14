@@ -175,7 +175,25 @@ const logOut = async (sessionToken: string) => {
   if (!result) throw new AppError(status.BAD_REQUEST, 'Logout failed');
   return result;
 };
-
+const verifyEmail = async (email: string, otp: string) => {
+  const result = await auth.api.verifyEmailOTP({
+    body: {
+      email,
+      otp,
+    },
+  });
+  if (!result) throw new AppError(status.BAD_REQUEST, 'Failed to verify email');
+  if (result.status && !result.user.emailVerified) {
+    await prisma.user.update({
+      where: {
+        id: result.user.id,
+      },
+      data: {
+        emailVerified: true,
+      },
+    });
+  }
+};
 export const authServices = {
   registerUser,
   loginUser,
@@ -183,4 +201,5 @@ export const authServices = {
   getNewToken,
   changePassword,
   logOut,
+  verifyEmail,
 };
