@@ -59,9 +59,36 @@ export const auth = betterAuth({
                 otp,
               },
             });
+          } else {
+            throw new Error('User is already verified');
+          }
+        }
+        if (type === 'forget-password') {
+          const user = await prisma.user.findFirst({
+            where: { email },
+          });
+          if (!user) {
+            console.error(
+              `User with email ${email} not found. Cannot send verification OTP.`,
+            );
+            return;
+          }
+          if (user) {
+            console.log(`Sending verification OTP to ${email}`);
+            sendEmail({
+              to: email,
+              subject: 'Forget your password',
+              templateName: 'otp',
+              templateData: {
+                name: user.name,
+                otp,
+              },
+            });
           }
         }
       },
+      expiresIn: 2 * 60,
+      otpLength: 6,
     }),
   ],
 });
