@@ -23,10 +23,16 @@ const loginSchema = z.object({
   email: z.email('invalid email address'),
   password: z.string().min(6, 'password must be 6 character'),
 });
+const verifyEmailSchema = z.object({
+  email: z.email('invalid email address'),
+  otp: z.string().min(6, 'otp must be 6 character'),
+});
 export type IChangePassword = z.infer<typeof changePasswordSchema>;
 export type ILoginType = z.infer<typeof loginSchema>;
+export type IVerifyEmailType = z.infer<typeof verifyEmailSchema>;
 export const authValidation = {
   registerSchema,
   loginSchema,
   changePasswordSchema,
+  verifyEmailSchema,
 };
