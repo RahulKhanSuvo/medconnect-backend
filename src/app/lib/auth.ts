@@ -50,7 +50,7 @@ export const auth = betterAuth({
           }
           if (user && !user.emailVerified) {
             console.log(`Sending verification OTP to ${email}`);
-            sendEmail({
+            await sendEmail({
               to: email,
               subject: 'Verify your email',
               templateName: 'otp',
@@ -75,7 +75,7 @@ export const auth = betterAuth({
           }
           if (user) {
             console.log(`Sending verification OTP to ${email}`);
-            sendEmail({
+            await sendEmail({
               to: email,
               subject: 'Forget your password',
               templateName: 'otp',
