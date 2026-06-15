@@ -41,4 +41,19 @@ router.post(
   ),
   authController.logOut,
 );
+router.post(
+  '/verify-email',
+  validateRequest(authValidation.verifyEmailSchema),
+  authController.verifyEmail,
+);
+router.post(
+  '/forget-password',
+  validateRequest(authValidation.forgetPasswordSchema),
+  authController.forgetPassword,
+);
+router.post(
+  '/reset-password',
+  validateRequest(authValidation.resetPasswordSchema),
+  authController.resetPassword,
+);
 export const authRoutes = router;

@@ -175,7 +175,68 @@ const logOut = async (sessionToken: string) => {
   if (!result) throw new AppError(status.BAD_REQUEST, 'Logout failed');
   return result;
 };
-
+const verifyEmail = async (email: string, otp: string) => {
+  const result = await auth.api.verifyEmailOTP({
+    body: {
+      email,
+      otp,
+    },
+  });
+  if (!result.status)
+    throw new AppError(status.BAD_REQUEST, 'Failed to verify email');
+  if (result.status && !result.user.emailVerified) {
+    await prisma.user.update({
+      where: {
+        id: result.user.id,
+      },
+      data: {
+        emailVerified: true,
+      },
+    });
+  }
+};
+const forgetPassword = async (email: string) => {
+  const isUserExists = await prisma.user.findUnique({
+    where: { email },
+  });
+  if (!isUserExists) throw new AppError(status.NOT_FOUND, 'User not found');
+  if (isUserExists.status === 'DELETED')
+    throw new AppError(status.FORBIDDEN, 'User is deleted');
+  if (isUserExists.status === 'BLOCKED')
+    throw new AppError(status.FORBIDDEN, 'User is blocked');
+  if (!isUserExists.emailVerified)
+    throw new AppError(status.FORBIDDEN, 'Email is not verified');
+  await auth.api.forgetPasswordEmailOTP({
+    body: {
+      email,
+    },
+  });
+};
+const resetPassword = async (
+  email: string,
+  otp: string,
+  newPassword: string,
+) => {
+  const isUserExists = await prisma.user.findUnique({
+    where: { email },
+  });
+  if (!isUserExists) throw new AppError(status.NOT_FOUND, 'User not found');
+  if (isUserExists.status === 'DELETED')
+    throw new AppError(status.FORBIDDEN, 'User is deleted');
+  if (isUserExists.status === 'BLOCKED')
+    throw new AppError(status.FORBIDDEN, 'User is blocked');
+  if (!isUserExists.emailVerified)
+    throw new AppError(status.FORBIDDEN, 'Email is not verified');
+  const result = await auth.api.resetPasswordEmailOTP({
+    body: {
+      email,
+      otp,
+      password: newPassword,
+    },
+  });
+  if (!result)
+    throw new AppError(status.BAD_REQUEST, 'Failed to reset password');
+};
 export const authServices = {
   registerUser,
   loginUser,
@@ -183,4 +244,7 @@ export const authServices = {
   getNewToken,
   changePassword,
   logOut,
+  verifyEmail,
+  forgetPassword,
+  resetPassword,
 };
