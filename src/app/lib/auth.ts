@@ -28,6 +28,22 @@ export const auth = betterAuth({
       },
     },
   },
+  socialProviders: {
+    google: {
+      clientId: envConfig.GOOGLE_CLIENT_ID!,
+      clientSecret: envConfig.GOOGLE_CLIENT_SECRET!,
+      mapProfileToUser: () => {
+        return {
+          role: Role.PATIENT,
+          status: userStatus.ACTIVE,
+          needPasswordChange: false,
+          emailVerified: true,
+          isDeleted: false,
+          deletedAt: null,
+        };
+      },
+    },
+  },
   emailVerification: {
     sendOnSignIn: true,
     sendOnSignUp: true,
