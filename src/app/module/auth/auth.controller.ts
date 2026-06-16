@@ -135,9 +135,10 @@ const resetPassword = catchAsync(async (req, res) => {
 
 // /api/v1/auth/login/google?redirect=/profile
 const googleLogin = catchAsync((req, res) => {
-  const redirectPath = req.query.redirect || '/dashboard';
+  const redirectPath =
+    typeof req.query.redirect === 'string' ? req.query.redirect : '/dashboard';
 
-  const encodedRedirectPath = encodeURIComponent(redirectPath as string);
+  const encodedRedirectPath = encodeURIComponent(redirectPath);
 
   const callbackURL = `${envConfig.BETTER_AUTH_URL}/api/v1/auth/google/success?redirect=${encodedRedirectPath}`;
 
@@ -147,7 +148,8 @@ const googleLogin = catchAsync((req, res) => {
   });
 });
 const googleLoginSuccess = catchAsync(async (req, res) => {
-  const redirectPath = (req.query.redirect as string) || '/dashboard';
+  const redirectPath =
+    typeof req.query.redirect === 'string' ? req.query.redirect : '/dashboard';
 
   const sessionToken = req.cookies['better-auth.session_token'];
 
