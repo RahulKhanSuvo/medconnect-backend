@@ -5,12 +5,17 @@ const createToken = (
   secret: string,
   { expiresIn }: SignOptions,
 ) => {
-  const token = jwt.sign(payload, secret, { expiresIn });
+  const token = jwt.sign(payload, secret, {
+    expiresIn,
+    algorithm: 'HS256',
+  });
   return token;
 };
 const verifyToken = (token: string, secret: string) => {
   try {
-    const decoded = jwt.verify(token, secret) as JwtPayload;
+    const decoded = jwt.verify(token, secret, {
+      algorithms: ['HS256'],
+    }) as JwtPayload;
     return {
       success: true,
       data: decoded,

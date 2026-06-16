@@ -116,13 +116,6 @@ export const checkAuth =
         );
       }
 
-      if (!verifiedToken.success) {
-        throw new AppError(
-          status.UNAUTHORIZED,
-          'Unauthorized access! Invalid access token.',
-        );
-      }
-
       if (
         authRoles.length > 0 &&
         !authRoles.includes(verifiedToken.data!.role as Role)
