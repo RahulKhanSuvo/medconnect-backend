@@ -132,6 +132,8 @@ const resetPassword = catchAsync(async (req, res) => {
     message: 'Password reset successfully',
   });
 });
+
+// /api/v1/auth/login/google?redirect=/profile
 const googleLogin = catchAsync((req, res) => {
   const redirectPath = req.query.redirect || '/dashboard';
 
