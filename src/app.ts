@@ -8,7 +8,10 @@ import { appRouter } from './app/routes/index.js';
 import { notFoundHandler } from './app/middleware/notFoundHandler.js';
 import cors from 'cors';
 import globalErrorHandler from './app/middleware/globalErrorHandler.js';
+import path from 'node:path';
 const app: Application = express();
+app.set('view engine', 'ejs');
+app.set('views', path.resolve(process.cwd(), `src/app/templates`));
 app.use(
   cors({
     origin: [envConfig.FRONTEND_URL, envConfig.BETTER_AUTH_URL],
