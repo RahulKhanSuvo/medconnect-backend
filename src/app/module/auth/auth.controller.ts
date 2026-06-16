@@ -5,6 +5,7 @@ import { catchAsync } from '../../../shared/catchAsync';
 import { tokenUtils } from '../../utils/tokenUtils';
 import AppError from '../../errors/appError';
 import { CookieUtils } from '../../utils/cookies';
+import { envConfig } from '../../../config/env';
 
 const registerUser = catchAsync(async (req, res) => {
   console.log(req.body);
@@ -130,7 +131,29 @@ const resetPassword = catchAsync(async (req, res) => {
     message: 'Password reset successfully',
   });
 });
+const googleLogin = catchAsync((req, res) => {
+  const redirectPath = req.query.redirect || '/dashboard';
 
+  const encodedRedirectPath = encodeURIComponent(redirectPath as string);
+
+  const callbackURL = `${envConfig.BETTER_AUTH_URL}/api/v1/auth/google/success?redirect=${encodedRedirectPath}`;
+
+  res.render('googleRedirect', {
+    callbackURL: callbackURL,
+    betterAuthUrl: envConfig.BETTER_AUTH_URL,
+  });
+});
+const loginGoogleCallback = catchAsync((req, res) => {
+  const token = req.query.token as string;
+  if (!token) {
+    return res.redirect('/login?error=Token is missing');
+  }
+
+  res.render('googleSuccess', {
+    accessToken: token,
+    betterAuthUrl: envConfig.BETTER_AUTH_URL,
+  });
+});
 export const authController = {
   registerUser,
   loginUser,
@@ -141,4 +164,6 @@ export const authController = {
   verifyEmail,
   forgetPassword,
   resetPassword,
+  googleLogin,
+  loginGoogleCallback,
 };
