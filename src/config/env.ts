@@ -8,7 +8,6 @@ const envSchema = z.object({
     .enum(['development', 'production', 'test'])
     .default('development'),
   DATABASE_URL: z.string(),
-  REDIS_URL: z.string().url().optional(),
   BETTER_AUTH_SECRET: z.string(),
   BETTER_AUTH_URL: z.string(),
   ACCESS_TOKEN_SECRET: z.string(),
