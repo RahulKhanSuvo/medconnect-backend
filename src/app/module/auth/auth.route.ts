@@ -3,16 +3,19 @@ import { authController } from './auth.controller';
 import { validateRequest } from '../../middleware/validateRequest';
 import { authValidation } from './auth.validation';
 import { checkAuth } from '../../middleware/checkAuth';
+import { authRateLimiter } from '../../middleware/rateLimiter';
 import { Role } from '../../../generated/prisma/enums';
 
 const router = Router();
 router.post(
   '/register',
+  authRateLimiter,
   validateRequest(authValidation.registerSchema),
   authController.registerUser,
 );
 router.post(
   '/login',
+  authRateLimiter,
   validateRequest(authValidation.loginSchema),
   authController.loginUser,
 );
