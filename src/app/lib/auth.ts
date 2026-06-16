@@ -118,24 +118,32 @@ export const auth = betterAuth({
 
   advanced: {
     // disableCSRFCheck: true,
-    useSecureCookies: false,
+    useSecureCookies: envConfig.NODE_ENV === 'production',
     cookies: {
       state: {
         attributes: {
-          sameSite: 'none',
-          secure: true,
+          sameSite: envConfig.NODE_ENV === 'production' ? 'none' : 'lax',
+          secure: envConfig.NODE_ENV === 'production',
           httpOnly: true,
           path: '/',
         },
       },
       sessionToken: {
         attributes: {
-          sameSite: 'none',
-          secure: true,
+          sameSite: envConfig.NODE_ENV === 'production' ? 'none' : 'lax',
+          secure: envConfig.NODE_ENV === 'production',
           httpOnly: true,
           path: '/',
         },
       },
+    },
+  },
+  session: {
+    expiresIn: 60 * 60 * 60 * 24, // 1 day in seconds
+    updateAge: 60 * 60 * 60 * 24, // 1 day in seconds
+    cookieCache: {
+      enabled: true,
+      maxAge: 60 * 60 * 60 * 24, // 1 day in seconds
     },
   },
 });
