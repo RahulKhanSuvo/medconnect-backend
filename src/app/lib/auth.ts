@@ -107,9 +107,6 @@ export const auth = betterAuth({
       otpLength: 6,
     }),
   ],
-  redirectURLs: {
-    signIn: `${envConfig.BETTER_AUTH_URL}/api/v1/auth/google/success`,
-  },
 
   trustedOrigins: [
     envConfig.BETTER_AUTH_URL || 'http://localhost:5000',
@@ -128,7 +125,7 @@ export const auth = betterAuth({
           path: '/',
         },
       },
-      sessionToken: {
+      session_Token: {
         attributes: {
           sameSite: envConfig.NODE_ENV === 'production' ? 'none' : 'lax',
           secure: envConfig.NODE_ENV === 'production',
