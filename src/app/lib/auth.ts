@@ -107,4 +107,35 @@ export const auth = betterAuth({
       otpLength: 6,
     }),
   ],
+  redirectURLs: {
+    signIn: `${envConfig.BETTER_AUTH_URL}/api/v1/auth/google/success`,
+  },
+
+  trustedOrigins: [
+    envConfig.BETTER_AUTH_URL || 'http://localhost:5000',
+    envConfig.FRONTEND_URL,
+  ],
+
+  advanced: {
+    // disableCSRFCheck: true,
+    useSecureCookies: false,
+    cookies: {
+      state: {
+        attributes: {
+          sameSite: 'none',
+          secure: true,
+          httpOnly: true,
+          path: '/',
+        },
+      },
+      sessionToken: {
+        attributes: {
+          sameSite: 'none',
+          secure: true,
+          httpOnly: true,
+          path: '/',
+        },
+      },
+    },
+  },
 });
