@@ -182,6 +182,10 @@ const googleLoginSuccess = catchAsync(async (req, res) => {
 
   res.redirect(`${envConfig.FRONTEND_URL}${finalRedirectPath}`);
 });
+const handleOAuthError = catchAsync((req, res) => {
+  const error = (req.query.error as string) || 'oauth_failed';
+  res.redirect(`${envConfig.FRONTEND_URL}/login?error=${error}`);
+});
 export const authController = {
   registerUser,
   loginUser,
@@ -194,4 +198,5 @@ export const authController = {
   resetPassword,
   googleLogin,
   googleLoginSuccess,
+  handleOAuthError,
 };
