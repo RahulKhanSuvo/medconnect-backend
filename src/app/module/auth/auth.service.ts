@@ -10,14 +10,15 @@ import { JwtUtils } from '../../utils/jwtUtils';
 import { envConfig } from '../../../config/env';
 import { JwtPayload } from 'jsonwebtoken';
 import ms, { StringValue } from 'ms';
+import { Role } from '../../../generated/prisma/enums';
 const registerUser = async (payload: IRegisterType) => {
-  const { name, email, password, role } = payload;
+  const { name, email, password } = payload;
   const data = await auth.api.signUpEmail({
     body: {
       name,
       email,
       password,
-      role,
+      role: Role.PATIENT,
     },
   });
   try {
@@ -97,6 +98,13 @@ const getNewToken = async (refreshToken: string, sessionToken: string) => {
     throw new AppError(status.UNAUTHORIZED, 'Invalid refresh token');
   }
   const data = verifiedRefreshToken.data as JwtPayload;
+
+  if (data.id !== isSessionTokenExists.user.id) {
+    throw new AppError(
+      status.UNAUTHORIZED,
+      'Invalid refresh token for this session.',
+    );
+  }
 
   const useData = {
     id: data.id,
@@ -257,15 +265,19 @@ const googleLoginSuccess = async (session: Record<string, any>) => {
   }
 
   const accessToken = tokenUtils.getAccessToken({
-    userId: session.user.id,
+    id: session.user.id,
     role: session.user.role,
     name: session.user.name,
+    email: session.user.email,
+    status: session.user.status,
   });
 
   const refreshToken = tokenUtils.getRefreshToken({
-    userId: session.user.id,
+    id: session.user.id,
     role: session.user.role,
     name: session.user.name,
+    email: session.user.email,
+    status: session.user.status,
   });
 
   return {
