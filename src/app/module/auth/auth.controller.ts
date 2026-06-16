@@ -148,7 +148,8 @@ const googleLogin = catchAsync((req, res) => {
   });
 });
 const googleLoginSuccess = catchAsync(async (req, res) => {
-  const redirectPath = (req.query.redirect as string) || '/dashboard';
+  const redirectPath =
+    typeof req.query.redirect === 'string' ? req.query.redirect : '/dashboard';
 
   const sessionToken = req.cookies['better-auth.session_token'];
 
