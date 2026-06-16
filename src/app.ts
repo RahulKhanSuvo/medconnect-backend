@@ -8,7 +8,11 @@ import { appRouter } from './app/routes/index.js';
 import { notFoundHandler } from './app/middleware/notFoundHandler.js';
 import cors from 'cors';
 import globalErrorHandler from './app/middleware/globalErrorHandler.js';
+import path from 'node:path';
+import helmet from 'helmet';
 const app: Application = express();
+app.set('view engine', 'ejs');
+app.set('views', path.resolve(process.cwd(), `src/app/templates`));
 app.use(
   cors({
     origin: [envConfig.FRONTEND_URL, envConfig.BETTER_AUTH_URL],
@@ -17,7 +21,12 @@ app.use(
     allowedHeaders: ['Content-Type', 'Authorization'],
   }),
 );
-app.all('/api/auth', toNodeHandler(auth));
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+  }),
+);
+app.use('/api/auth', toNodeHandler(auth));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

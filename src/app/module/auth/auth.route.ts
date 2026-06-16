@@ -56,4 +56,10 @@ router.post(
   validateRequest(authValidation.resetPasswordSchema),
   authController.resetPassword,
 );
+router.get('/login/google', authController.googleLogin);
+router.get('/login/google/success', authController.googleLoginSuccess);
+router.get('/login/google/error', authController.handleOAuthError);
+// also support direct callbacks at /api/v1/auth/google/*
+router.get('/google/success', authController.googleLoginSuccess);
+router.get('/google/error', authController.handleOAuthError);
 export const authRoutes = router;

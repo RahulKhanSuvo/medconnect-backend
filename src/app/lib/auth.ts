@@ -28,6 +28,22 @@ export const auth = betterAuth({
       },
     },
   },
+  socialProviders: {
+    google: {
+      clientId: envConfig.GOOGLE_CLIENT_ID!,
+      clientSecret: envConfig.GOOGLE_CLIENT_SECRET!,
+      mapProfileToUser: () => {
+        return {
+          role: Role.PATIENT,
+          status: userStatus.ACTIVE,
+          needPasswordChange: false,
+          emailVerified: true,
+          isDeleted: false,
+          deletedAt: null,
+        };
+      },
+    },
+  },
   emailVerification: {
     sendOnSignIn: true,
     sendOnSignUp: true,
@@ -91,4 +107,43 @@ export const auth = betterAuth({
       otpLength: 6,
     }),
   ],
+  redirectURLs: {
+    signIn: `${envConfig.BETTER_AUTH_URL}/api/v1/auth/google/success`,
+  },
+
+  trustedOrigins: [
+    envConfig.BETTER_AUTH_URL || 'http://localhost:5000',
+    envConfig.FRONTEND_URL,
+  ],
+
+  advanced: {
+    // disableCSRFCheck: true,
+    useSecureCookies: envConfig.NODE_ENV === 'production',
+    cookies: {
+      state: {
+        attributes: {
+          sameSite: envConfig.NODE_ENV === 'production' ? 'none' : 'lax',
+          secure: envConfig.NODE_ENV === 'production',
+          httpOnly: true,
+          path: '/',
+        },
+      },
+      sessionToken: {
+        attributes: {
+          sameSite: envConfig.NODE_ENV === 'production' ? 'none' : 'lax',
+          secure: envConfig.NODE_ENV === 'production',
+          httpOnly: true,
+          path: '/',
+        },
+      },
+    },
+  },
+  session: {
+    expiresIn: 60 * 60 * 60 * 24, // 1 day in seconds
+    updateAge: 60 * 60 * 60 * 24, // 1 day in seconds
+    cookieCache: {
+      enabled: true,
+      maxAge: 60 * 60 * 60 * 24, // 1 day in seconds
+    },
+  },
 });

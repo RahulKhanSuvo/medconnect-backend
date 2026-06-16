@@ -107,6 +107,16 @@ export const checkAuth =
       }
 
       if (
+        verifiedToken.data?.id !== sessionExists.user.id &&
+        verifiedToken.data?.userId !== sessionExists.user.id
+      ) {
+        throw new AppError(
+          status.UNAUTHORIZED,
+          'Unauthorized access! Access token does not match session.',
+        );
+      }
+
+      if (
         authRoles.length > 0 &&
         !authRoles.includes(verifiedToken.data!.role as Role)
       ) {
