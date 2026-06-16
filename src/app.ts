@@ -9,6 +9,7 @@ import { notFoundHandler } from './app/middleware/notFoundHandler.js';
 import cors from 'cors';
 import globalErrorHandler from './app/middleware/globalErrorHandler.js';
 import path from 'node:path';
+import helmet from 'helmet';
 const app: Application = express();
 app.set('view engine', 'ejs');
 app.set('views', path.resolve(process.cwd(), `src/app/templates`));
@@ -18,6 +19,11 @@ app.use(
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+  }),
+);
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
   }),
 );
 app.use('/api/auth', toNodeHandler(auth));
