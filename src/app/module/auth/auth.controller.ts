@@ -6,6 +6,7 @@ import { tokenUtils } from '../../utils/tokenUtils';
 import AppError from '../../errors/appError';
 import { CookieUtils } from '../../utils/cookies';
 import { envConfig } from '../../../config/env';
+import { auth } from '../../lib/auth';
 
 const registerUser = catchAsync(async (req, res) => {
   console.log(req.body);
@@ -143,16 +144,43 @@ const googleLogin = catchAsync((req, res) => {
     betterAuthUrl: envConfig.BETTER_AUTH_URL,
   });
 });
-const loginGoogleCallback = catchAsync((req, res) => {
-  const token = req.query.token as string;
-  if (!token) {
-    return res.redirect('/login?error=Token is missing');
+const googleLoginSuccess = catchAsync(async (req, res) => {
+  const redirectPath = (req.query.redirect as string) || '/dashboard';
+
+  const sessionToken = req.cookies['better-auth.session_token'];
+
+  if (!sessionToken) {
+    return res.redirect(`${envConfig.FRONTEND_URL}/login?error=oauth_failed`);
   }
 
-  res.render('googleSuccess', {
-    accessToken: token,
-    betterAuthUrl: envConfig.BETTER_AUTH_URL,
+  const session = await auth.api.getSession({
+    headers: {
+      Cookie: `better-auth.session_token=${sessionToken}`,
+    },
   });
+
+  if (!session) {
+    return res.redirect(
+      `${envConfig.FRONTEND_URL}/login?error=no_session_found`,
+    );
+  }
+
+  if (session && !session.user) {
+    return res.redirect(`${envConfig.FRONTEND_URL}/login?error=no_user_found`);
+  }
+
+  const result = await authServices.googleLoginSuccess(session);
+
+  const { accessToken, refreshToken } = result;
+
+  tokenUtils.setAccessTokenOnCookie(res, accessToken);
+  tokenUtils.setRefreshTokenOnCookie(res, refreshToken);
+  // ?redirect=//profile -> /profile
+  const isValidRedirectPath =
+    redirectPath.startsWith('/') && !redirectPath.startsWith('//');
+  const finalRedirectPath = isValidRedirectPath ? redirectPath : '/dashboard';
+
+  res.redirect(`${envConfig.FRONTEND_URL}${finalRedirectPath}`);
 });
 export const authController = {
   registerUser,
@@ -165,5 +193,5 @@ export const authController = {
   forgetPassword,
   resetPassword,
   googleLogin,
-  loginGoogleCallback,
+  googleLoginSuccess,
 };

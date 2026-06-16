@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import status from 'http-status';
 import AppError from '../../errors/appError';
 import { auth } from '../../lib/auth';
@@ -237,6 +238,41 @@ const resetPassword = async (
   if (!result)
     throw new AppError(status.BAD_REQUEST, 'Failed to reset password');
 };
+
+const googleLoginSuccess = async (session: Record<string, any>) => {
+  const isPatientExists = await prisma.user.findUnique({
+    where: {
+      id: session.user.id,
+    },
+  });
+
+  if (!isPatientExists) {
+    await prisma.patient.create({
+      data: {
+        userId: session.user.id,
+        name: session.user.name,
+        email: session.user.email,
+      },
+    });
+  }
+
+  const accessToken = tokenUtils.getAccessToken({
+    userId: session.user.id,
+    role: session.user.role,
+    name: session.user.name,
+  });
+
+  const refreshToken = tokenUtils.getRefreshToken({
+    userId: session.user.id,
+    role: session.user.role,
+    name: session.user.name,
+  });
+
+  return {
+    accessToken,
+    refreshToken,
+  };
+};
 export const authServices = {
   registerUser,
   loginUser,
@@ -247,4 +283,5 @@ export const authServices = {
   verifyEmail,
   forgetPassword,
   resetPassword,
+  googleLoginSuccess,
 };
