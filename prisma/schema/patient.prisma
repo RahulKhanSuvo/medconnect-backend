@@ -14,6 +14,7 @@ model Patient {
     updatedAt   DateTime  @updatedAt
     userId      String
     user        User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+    medications Medication[]
 }
 
 enum gender {
