@@ -44,6 +44,7 @@ model Condition {
   name        String
   status      ConditionStatus
   date        DateTime
+  notes       String?
   patientId   String
   patient     Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
