@@ -6,6 +6,8 @@ const doctorRegister = z.object({
   nationality: z.string(),
   phoneNumber: z.string(),
   LicenseNumber: z.string(),
+  experience: z.string(),
+  gender: z.enum(['MALE', 'FEMALE', 'OTHER']),
 });
 export const doctorSchema = {
   doctorRegister,
