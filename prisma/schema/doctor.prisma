@@ -10,6 +10,7 @@ model Doctor {
   gender    gender?
   specialization String
   appointmentFee Float
+  certificate String
   qualifications String
   currentWorkplace String
   isActive Boolean
