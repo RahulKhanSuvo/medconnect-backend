@@ -8,5 +8,5 @@ model Appointment {
   doctor     Doctor    @relation(fields: [doctorId], references: [id])
   patient    Patient   @relation(fields: [patientId], references: [id])
   schedule   Schedule  @relation(fields: [scheduleId], references: [id])
-
+  payments   Payment[]
 }
