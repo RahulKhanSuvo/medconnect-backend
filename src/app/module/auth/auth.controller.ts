@@ -9,7 +9,7 @@ import { envConfig } from '../../../config/env';
 import { auth } from '../../lib/auth';
 
 const registerUser = catchAsync(async (req, res) => {
-  console.log(req.body);
+  // console.log(req.body);
   const result = await authServices.registerUser(req.body);
   sendResponse(res, {
     statusCode: status.CREATED,
