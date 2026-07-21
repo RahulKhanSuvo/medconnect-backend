@@ -40,5 +40,10 @@ export const seedSuperAdmin = async () => {
     console.log('superAdmin create successfully', admin);
   } catch (error) {
     console.error('Error: error message', error);
+    await prisma.user.delete({
+      where: {
+        email: envConfig.SUPER_ADMIN_EMAIL,
+      },
+    });
   }
 };
