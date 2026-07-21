@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { NextFunction, Request, Response } from 'express';
 import { envConfig } from '../../config/env';
@@ -26,6 +27,9 @@ const globalErrorHandler = async (
     message = simplifiedError.message;
     errorSources = simplifiedError.errorSources || [];
     stack = err.stack;
+  } else if ('statusCode' in err) {
+    statusCode = (err as any).statusCode;
+    message = err.message;
   }
   const errorResponse: TErrorResponse = {
     success: false,
