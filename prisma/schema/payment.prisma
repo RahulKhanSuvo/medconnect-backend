@@ -1,0 +1,18 @@
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  appointmentId String
+  amount    Int
+  transactionId String
+  status    PaymentStatus  @default(PENDING)
+  paymentGateway Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  appointment Appointment @relation(fields: [appointmentId], references: [id])
+
+}
