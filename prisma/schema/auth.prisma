@@ -1,8 +1,6 @@
 enum Role {
   PATIENT
   DOCTOR
-  NURSE
-  CLINIC
   SUPER_ADMIN
 }
 
