@@ -48,3 +48,12 @@ model Condition {
   patientId   String
   patient     Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
+
+model Allergies {
+  id          String    @id @default(uuid())
+  allergyOn   String
+  severity    String
+  
+  patientId   String
+  patient     Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
