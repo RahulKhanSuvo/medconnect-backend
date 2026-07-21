@@ -17,6 +17,8 @@ model Patient {
     medications Medication[]
     conditions  Condition[]
     allergies   Allergies[]
+    appointments Appointment[]
+
 }
 
 enum gender {
