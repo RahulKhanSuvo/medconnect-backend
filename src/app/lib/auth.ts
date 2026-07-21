@@ -93,10 +93,14 @@ export const auth = betterAuth({
           const user = await prisma.user.findFirst({
             where: { email },
           });
+
           if (!user) {
             console.error(
               `User with email ${email} not found. Cannot send verification OTP.`,
             );
+            return;
+          }
+          if (user.role === Role.SUPER_ADMIN) {
             return;
           }
           if (user) {

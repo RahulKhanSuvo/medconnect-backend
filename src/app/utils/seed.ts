@@ -21,6 +21,7 @@ export const seedSuperAdmin = async () => {
         email: envConfig.SUPER_ADMIN_EMAIL,
         password: envConfig.SUPER_ADMIN_PASSWORD,
         rememberMe: false,
+        isVerified: true,
         needPasswordChange: false,
       },
     });
