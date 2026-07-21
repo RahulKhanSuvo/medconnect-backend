@@ -3,9 +3,9 @@ model Doctor {
   userId    String
   name      String
   email     String
-  profilePhoto String
+  profilePhoto String?
   address   String
-  registrationNumber String
+  licenseNumberonNumber String
   experience String
   gender    gender?
   specialization String
