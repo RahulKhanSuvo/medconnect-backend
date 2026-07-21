@@ -20,25 +20,13 @@ router.get('/me', checkAuth(), authController.currentUser);
 router.post('/refresh-token', authController.newToken);
 router.post(
   '/change-password',
-  checkAuth(
-    Role.CLINIC,
-    Role.DOCTOR,
-    Role.NURSE,
-    Role.PATIENT,
-    Role.SUPER_ADMIN,
-  ),
+  checkAuth(Role.DOCTOR, Role.PATIENT, Role.SUPER_ADMIN),
   validateRequest(authValidation.changePasswordSchema),
   authController.changePassword,
 );
 router.post(
   '/logout',
-  checkAuth(
-    Role.CLINIC,
-    Role.DOCTOR,
-    Role.NURSE,
-    Role.PATIENT,
-    Role.SUPER_ADMIN,
-  ),
+  checkAuth(Role.DOCTOR, Role.PATIENT, Role.SUPER_ADMIN),
   authController.logOut,
 );
 router.post(
