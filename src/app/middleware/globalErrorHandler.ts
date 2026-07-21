@@ -30,12 +30,13 @@ const globalErrorHandler = async (
   } else if ('statusCode' in err) {
     statusCode = (err as any).statusCode;
     message = err.message;
+    stack = err.stack;
   }
   const errorResponse: TErrorResponse = {
     success: false,
     message,
     ...(errorSources.length > 0 && { errorSources }),
-    ...(isDev && { stack: err.stack }),
+    ...(isDev && { stack }),
   };
   res.status(statusCode).json(errorResponse);
 };
