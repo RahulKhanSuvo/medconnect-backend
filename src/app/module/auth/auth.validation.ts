@@ -1,8 +1,8 @@
 import z from 'zod';
-
 const registerSchema = z.object({
   name: z.string(),
   email: z.email('invalid email'),
+  role: z.enum(['PARENT', 'DOCTOR']),
   password: z.string().min(8, 'password must be at least 8 characters'),
 });
 const changePasswordSchema = z.object({
