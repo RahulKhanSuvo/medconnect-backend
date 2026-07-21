@@ -74,6 +74,9 @@ export const auth = betterAuth({
             );
             return;
           }
+          if (user.role === Role.SUPER_ADMIN) {
+            return;
+          }
           if (user && !user.emailVerified) {
             console.log(`Sending verification OTP to ${email}`);
             await sendEmail({
@@ -100,9 +103,7 @@ export const auth = betterAuth({
             );
             return;
           }
-          if (user.role === Role.SUPER_ADMIN) {
-            return;
-          }
+
           if (user) {
             console.log(`Sending verification OTP to ${email}`);
             await sendEmail({
