@@ -17,6 +17,7 @@ model User {
   role          Role       @default(PATIENT)
   status        userStatus @default(ACTIVE)
   emailVerified Boolean    @default(false)
+  isVerified    Boolean    @default(false)
   image         String?
   createdAt     DateTime   @default(now())
   updatedAt     DateTime   @updatedAt
@@ -24,6 +25,8 @@ model User {
   sessions      Session[]
   accounts      Account[]
   patients      Patient[]
+ doctor  Doctor[]
+
 
   @@unique([email])
   @@map("user")
