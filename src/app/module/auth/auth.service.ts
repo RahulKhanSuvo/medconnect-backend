@@ -60,7 +60,7 @@ const loginUser = async (payload: ILoginType) => {
     );
   }
   if (!data.user.isVerified) {
-    throw new AppError(status.FORBIDDEN, 'User is not verified');
+    throw new AppError(status.UNAUTHORIZED, 'User is not verified');
   }
   const useData = {
     id: data.user.id,
