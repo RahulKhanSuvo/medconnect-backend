@@ -11,6 +11,7 @@ const doctorRegister = z.object({
   certificate: z.string(),
   qualifications: z.string(),
 });
+export type IDoctorPaylod = z.infer<typeof doctorRegister>;
 export const doctorSchema = {
   doctorRegister,
 };
