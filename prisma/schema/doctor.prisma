@@ -4,13 +4,12 @@ model Doctor {
   name      String
   email     String
   profilePhoto String?
-  address   String
   licenseNumberonNumber String
   experience String
   gender    gender?
   specialization String
   appointmentFee Float
-  certificate String
+  certificate String?
   qualifications String
   currentWorkplace String
   isActive Boolean
