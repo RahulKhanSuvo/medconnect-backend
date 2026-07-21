@@ -1,4 +1,4 @@
-# petcare-server
+# pet care-server
 
 To install dependencies:
 
