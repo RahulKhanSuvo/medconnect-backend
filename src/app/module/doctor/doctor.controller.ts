@@ -4,7 +4,7 @@ import { sendResponse } from '../../../shared/sendResponse';
 import { doctorService } from './doctor.service';
 
 const registerDoctor = catchAsync(async (req, res) => {
-  console.log('payload', req.body);
+  // console.log('payload', req.body);
   const result = await doctorService.doctorRegister(req.body);
   sendResponse(res, {
     statusCode: status.CREATED,
