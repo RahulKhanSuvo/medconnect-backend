@@ -1,0 +1,20 @@
+model Doctor {
+  id        String    @id @default(uuid())
+  userId    String
+  name      String
+  email     String
+  profilePhoto String
+  address   String
+  registrationNumber String
+  experience String
+  gender    gender?
+  specialization String
+  appointmentFee Float
+  qualifications String
+  currentWorkplace String
+  isActive Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  appointments Appointment[]
+  schedules   Schedule[]
+}
