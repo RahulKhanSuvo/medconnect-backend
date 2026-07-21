@@ -19,6 +19,7 @@ const registerUser = async (payload: IRegisterType) => {
       email,
       password,
       role: Role.PATIENT,
+      isVerified: true,
     },
   });
   try {
@@ -57,6 +58,9 @@ const loginUser = async (payload: ILoginType) => {
         ? 'User is blocked'
         : 'User account is deleted',
     );
+  }
+  if (!data.user.isVerified) {
+    throw new AppError(status.FORBIDDEN, 'User is not verified');
   }
   const useData = {
     id: data.user.id,
