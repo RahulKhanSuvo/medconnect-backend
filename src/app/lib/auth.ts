@@ -5,6 +5,7 @@ import { envConfig } from '../../config/env';
 import { Role, userStatus } from '../../generated/prisma/enums';
 import { bearer, emailOTP } from 'better-auth/plugins';
 import { sendEmail } from '../utils/email';
+import ms from 'ms';
 export const auth = betterAuth({
   baseURL: envConfig.BETTER_AUTH_URL,
   secret: envConfig.BETTER_AUTH_SECRET,
@@ -150,12 +151,18 @@ export const auth = betterAuth({
       },
     },
   },
+
   session: {
-    expiresIn: 60 * 60 * 60 * 24, // 1 day in seconds
-    updateAge: 60 * 60 * 60 * 24, // 1 day in seconds
+    expiresIn:
+      ms(envConfig.BATTER_AUTH_SESSION_EXPIRE_IN as ms.StringValue) / 1000,
+    updateAge:
+      ms(envConfig.BATTER_AUTH_SESSION_TOKEN_UPDATA_AGE as ms.StringValue) /
+      1000,
     cookieCache: {
       enabled: true,
-      maxAge: 60 * 60 * 60 * 24, // 1 day in seconds
+      maxAge:
+        ms(envConfig.BATTER_AUTH_SESSION_TOKEN_UPDATA_AGE as ms.StringValue) /
+        1000,
     },
   },
 });
